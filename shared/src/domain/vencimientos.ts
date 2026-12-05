@@ -47,9 +47,12 @@ const estadoDe = ({ anotado, montoSugerido, fecha, horizonte }: EstadoInput): Es
 
 const dentroDelRango = (mes: Mes, desde: Mes, hasta: Mes): boolean => mesesEntre(desde, mes) >= 0 && mesesEntre(mes, hasta) >= 0;
 
+const mesMasNuevo = (a: Mes, b: Mes): Mes => (a > b ? a : b);
+
 const mesesDelGasto = (gasto: GastoDTO, propios: VencimientoDTO[], desde: Mes, hasta: Mes): Mes[] => {
   const anotadosEnRango = propios.map(({ mes }) => mes).filter((mes) => dentroDelRango(mes, desde, hasta));
-  return [...new Set([...mesesQueVence(gasto, desde, hasta), ...anotadosEnRango])].sort();
+  const desdeQueLoCargo = mesMasNuevo(desde, gasto.cargadoEn);
+  return [...new Set([...mesesQueVence(gasto, desdeQueLoCargo, hasta), ...anotadosEnRango])].sort();
 };
 
 const armarVista = (gasto: GastoDTO, mes: Mes, propios: VencimientoDTO[], hoy: IsoDate, horizonte: IsoDate): VencimientoVista => {

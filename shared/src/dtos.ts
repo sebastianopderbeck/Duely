@@ -46,6 +46,7 @@ export const gastoDtoSchema = z.object({
   diaHabitual: diaHabitualSchema.nullable(),
   desde: mesSchema,
   hasta: mesSchema.nullable(),
+  cargadoEn: mesSchema,
 });
 
 const hastaNoAntesDeDesde = ({ desde, hasta }: { desde?: string; hasta?: string | null }): boolean =>

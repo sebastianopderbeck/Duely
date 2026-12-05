@@ -39,8 +39,9 @@ export function createGastosRouter(now: () => Date): Router {
     const parsed = gastoCreateSchema.safeParse(req.body);
     if (!parsed.success) throw new HttpError(400, DATOS_INVALIDOS);
     await validarReferencias(parsed.data);
-    const { moneda = "ARS", frecuencia = "mensual", diaHabitual = null, desde = mesDe(hoyEnArgentina(now())), hasta = null } = parsed.data;
-    const doc = await GastoModel.create({ ...parsed.data, moneda, frecuencia, diaHabitual, desde, hasta });
+    const mesActual = mesDe(hoyEnArgentina(now()));
+    const { moneda = "ARS", frecuencia = "mensual", diaHabitual = null, desde = mesActual, hasta = null } = parsed.data;
+    const doc = await GastoModel.create({ ...parsed.data, moneda, frecuencia, diaHabitual, desde, hasta, cargadoEn: mesActual });
     res.status(201).json(toGastoDTO(doc));
   }));
 

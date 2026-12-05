@@ -19,6 +19,7 @@ const gastoSchema = new Schema(
     diaHabitual: { type: Number, default: null },
     desde: { type: String, required: true },
     hasta: { type: String, default: null },
+    cargadoEn: { type: String, default: null },
     borradoEn: { type: Date, default: null },
   },
   { timestamps: true },
@@ -59,6 +60,7 @@ export const toGastoDTO = (doc: GastoDoc): GastoDTO => ({
   diaHabitual: doc.diaHabitual ?? null,
   desde: doc.desde,
   hasta: doc.hasta ?? null,
+  cargadoEn: doc.cargadoEn ?? doc.desde,
 });
 
 export const toVencimientoDTO = (doc: VencimientoDoc): VencimientoDTO => ({

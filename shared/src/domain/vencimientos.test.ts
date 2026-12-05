@@ -75,6 +75,21 @@ describe("armarVencimientos", () => {
     expect(buscar(armar([terminado], []), "cuota", "2026-12")).toBeUndefined();
   });
 
+  it("no aparece nada anterior al mes en que se cargó el gasto, aunque diga que empezó antes", () => {
+    const anual = gasto("seguro-auto", "Seguro auto", { frecuencia: "anual", desde: "2026-03", cargadoEn: "2026-12" });
+    const mensual = gasto("gimnasio", "Gimnasio", { desde: "2025-01", cargadoEn: "2026-12" });
+    const vistasDesdeAntes = armarVencimientos({ gastos: [anual, mensual], anotados: [], desde: "2025-01", hasta: "2027-03", hoy: HOY });
+    const mesesDe = (gastoId: string) => vistasDesdeAntes.filter((item) => item.gasto.id === gastoId).map(({ mes }) => mes);
+    expect(mesesDe("seguro-auto")).toEqual(["2027-03"]);
+    expect(mesesDe("gimnasio")).toEqual(["2026-12", "2027-01", "2027-02", "2027-03"]);
+  });
+
+  it("lo anotado antes del mes en que se cargó el gasto se sigue viendo", () => {
+    const mensual = gasto("gimnasio", "Gimnasio", { desde: "2025-01", cargadoEn: "2026-12" });
+    const conAnotado = armar([mensual], anotadosDe("gimnasio", [anotado("2026-11", 20000, { fecha: "2026-11-10" })]), "2026-12");
+    expect(conAnotado.map(({ mes }) => mes)).toEqual(["2026-11", "2026-12"]);
+  });
+
   it("ordena por fecha y después por nombre", () => {
     const mismoDia = [gasto("b", "Metrogas", { diaHabitual: 9 }), gasto("a", "Claro", { diaHabitual: 9 })];
     const diciembre = armar(mismoDia, [], "2026-12").filter((vista) => vista.mes === "2026-12");

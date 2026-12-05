@@ -39,7 +39,15 @@ describe("mappers", () => {
       diaHabitual: null,
       desde: "2026-12",
       hasta: null,
+      cargadoEn: "2026-12",
     });
+  });
+
+  it("un gasto guardado sin el mes de carga usa su primer mes", async () => {
+    const doc = await nuevoGasto();
+    await GastoModel.updateOne({ _id: doc._id }, { $unset: { cargadoEn: 1 }, desde: "2026-03" });
+    const guardado = await GastoModel.findById(doc._id).lean();
+    expect(guardado && toGastoDTO(guardado).cargadoEn).toBe("2026-03");
   });
 
   it("convierte un vencimiento a DTO con la fecha de pago en ISO", async () => {

@@ -21,6 +21,7 @@ export const gasto = (id: string, nombre: string, extra: Partial<GastoDTO> = {})
   diaHabitual: null,
   desde: "2026-10",
   hasta: null,
+  cargadoEn: extra.desde ?? "2026-10",
   ...extra,
 });
 

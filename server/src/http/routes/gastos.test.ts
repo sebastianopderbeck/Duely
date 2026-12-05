@@ -36,12 +36,19 @@ describe("POST /api/gastos", () => {
       diaHabitual: null,
       desde: "2026-12",
       hasta: null,
+      cargadoEn: "2026-12",
     });
   });
 
-  it("respeta lo que viene en el pedido", async () => {
+  it("respeta lo que viene en el pedido y recuerda el mes en que se cargó", async () => {
     const res = await crear({ moneda: "USD", frecuencia: "anual", diaHabitual: 10, desde: "2026-03", hasta: "2027-03" });
-    expect(res.body).toMatchObject({ moneda: "USD", frecuencia: "anual", diaHabitual: 10, desde: "2026-03", hasta: "2027-03" });
+    expect(res.body).toMatchObject({ moneda: "USD", frecuencia: "anual", diaHabitual: 10, desde: "2026-03", hasta: "2027-03", cargadoEn: "2026-12" });
+  });
+
+  it("el mes en que se cargó no se puede cambiar", async () => {
+    const { body } = await crear({ desde: "2026-03" });
+    const res = await session.api.patch(`/api/gastos/${body.id}`).send({ cargadoEn: "2026-01", nombre: "Edesur" });
+    expect(res.body).toMatchObject({ nombre: "Edesur", cargadoEn: "2026-12" });
   });
 
   it("rechaza un tipo que no existe", async () => {
