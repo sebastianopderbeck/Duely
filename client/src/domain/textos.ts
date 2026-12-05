@@ -7,7 +7,7 @@ export const ERROR_CARGA = "No se pudieron cargar tus gastos. Probá de nuevo en
 export const SIN_GASTOS = "Todavía no cargaste ningún gasto.";
 export const NADA_PENDIENTE = "No tenés nada para pagar por ahora.";
 
-const plural = (cantidad: number, singular: string, varios: string): string => (cantidad === 1 ? singular : varios);
+export const plural = (cantidad: number, singular: string, varios: string): string => (cantidad === 1 ? singular : varios);
 
 const anioDe = (mes: string): string => mes.slice(0, 4);
 
@@ -38,7 +38,7 @@ export const mesLegible = (mes: Mes, hoy: IsoDate): string =>
 export const etiquetaOtroMes = ({ mes }: VencimientoVista, hoy: IsoDate): string | null =>
   mes === mesDe(hoy) ? null : `de ${mesLegible(mes, hoy)}`;
 
-const nombreConMes = (vista: VencimientoVista, hoy: IsoDate): string => {
+export const nombreConMes = (vista: VencimientoVista, hoy: IsoDate): string => {
   const etiqueta = etiquetaOtroMes(vista, hoy);
   return etiqueta === null ? vista.gasto.nombre : `${vista.gasto.nombre} ${etiqueta}`;
 };

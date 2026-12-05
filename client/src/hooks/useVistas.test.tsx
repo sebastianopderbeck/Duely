@@ -45,6 +45,16 @@ describe("useVistas", () => {
     expect(result.current.isLoading).toBe(true);
   });
 
+  it("el resumen dice lo mismo que Lo que viene", async () => {
+    stubApi(new Map(rutasDeDatos({ tipos: TIPOS, medios: MEDIOS, gastos: [EDENOR, METROGAS, SEGURO], anotados: ANOTADOS })));
+    const { result } = renderVistas(SIN_FILTROS);
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    expect(result.current.inicio.mes).toBe("2026-12");
+    expect(result.current.inicio.quedan).toEqual(result.current.loQueViene.resumen.quedan);
+    expect(result.current.inicio.sinMonto).toHaveLength(result.current.loQueViene.resumen.faltanMontos);
+  });
+
   it("arma lo que viene agrupado por urgencia y el resumen del mes", async () => {
     stubApi(new Map(rutasDeDatos({ tipos: TIPOS, medios: MEDIOS, gastos: [EDENOR, METROGAS, SEGURO], anotados: ANOTADOS })));
     const { result } = renderVistas(SIN_FILTROS);

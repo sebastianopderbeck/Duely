@@ -31,11 +31,11 @@ export interface ResumenDelMes {
   totalPagado: Totales;
 }
 
-const estaPendiente = ({ pagado, noSePaga }: VencimientoVista): boolean => !pagado && !noSePaga;
+export const estaPendiente = ({ pagado, noSePaga }: VencimientoVista): boolean => !pagado && !noSePaga;
 
 const tieneMonto = ({ monto }: VencimientoVista): boolean => monto !== null;
 
-const montosPorMoneda = (vistas: VencimientoVista[]): Totales =>
+export const montosPorMoneda = (vistas: VencimientoVista[]): Totales =>
   sumarPorMoneda(vistas.filter(tieneMonto).map(({ gasto: { moneda }, monto }) => ({ moneda, monto: monto ?? 0 })));
 
 export const grupoDe = (fecha: IsoDate, hoy: IsoDate): Grupo => {

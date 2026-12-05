@@ -1,5 +1,6 @@
 import { alpha, createTheme } from "@mui/material/styles";
 import type { Aspecto } from "./domain/aspecto.js";
+import type { TonoDeAviso } from "./domain/resumen.js";
 
 export const PALETA = {
   primario: "#2f5d50",
@@ -40,6 +41,16 @@ export const COLORES = new Map<Aspecto, ColoresDeAspecto>([
 
 export const coloresDe = (aspecto: Aspecto): ColoresDeAspecto =>
   COLORES.get(aspecto) ?? { fondo: PALETA.papel, texto: PALETA.texto, borde: PALETA.borde, estiloBorde: "solid" };
+
+export const COLORES_DE_AVISO = new Map<TonoDeAviso, ColoresDeAspecto>([
+  ["error", { fondo: PALETA.fondoError, texto: PALETA.error, borde: PALETA.error, estiloBorde: "solid" }],
+  ["sugerido", { fondo: PALETA.fondoAviso, texto: PALETA.aviso, borde: PALETA.aviso, estiloBorde: "dashed" }],
+  ["normal", { fondo: PALETA.papel, texto: PALETA.texto, borde: PALETA.borde, estiloBorde: "solid" }],
+  ["tranquilo", { fondo: PALETA.fondoPagados, texto: PALETA.primario, borde: PALETA.borde, estiloBorde: "solid" }],
+]);
+
+export const coloresDeAviso = (tono: TonoDeAviso): ColoresDeAspecto =>
+  COLORES_DE_AVISO.get(tono) ?? { fondo: PALETA.papel, texto: PALETA.texto, borde: PALETA.borde, estiloBorde: "solid" };
 
 export const theme = createTheme({
   palette: {

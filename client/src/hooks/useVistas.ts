@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from "react";
 import {
-  agruparLoQueViene, armarPlanilla, armarVencimientos, cumpleFiltros, hoyEnArgentina, rangoLoQueViene, resumirMes,
-  type Filtros, type GastoDTO, type GrupoLoQueViene, type IsoDate, type ItemListaDTO, type Planilla, type ResumenDelMes,
-  type VencimientoDTO,
+  agruparLoQueViene, armarPlanilla, armarVencimientos, cumpleFiltros, hoyEnArgentina, rangoLoQueViene, resumirInicio,
+  resumirMes, type Filtros, type GastoDTO, type GrupoLoQueViene, type IsoDate, type ItemListaDTO, type Planilla,
+  type ResumenDelMes, type ResumenInicio, type VencimientoDTO, type VencimientoVista,
 } from "@duely/shared";
 import { useAnotados, useGastos, useMedios, useTipos } from "../api/hooks.js";
 
@@ -20,16 +20,19 @@ export interface Vistas {
   gastos: GastoDTO[];
   sinGastos: boolean;
   loQueViene: LoQueViene;
+  inicio: ResumenInicio;
   planillaDe: (anio: number) => Planilla;
 }
 
 const SIN_DATOS: never[] = [];
 
-const armarLoQueViene = (gastos: GastoDTO[], anotados: VencimientoDTO[], hoy: IsoDate): LoQueViene => {
+const armarVistasHastaElHorizonte = (gastos: GastoDTO[], anotados: VencimientoDTO[], hoy: IsoDate): VencimientoVista[] => {
   const { desde, hasta } = rangoLoQueViene(gastos, hoy);
-  const vistas = armarVencimientos({ gastos, anotados, desde, hasta, hoy });
-  return { grupos: agruparLoQueViene(vistas, hoy), resumen: resumirMes(vistas, hoy) };
+  return armarVencimientos({ gastos, anotados, desde, hasta, hoy });
 };
+
+const armarLoQueViene = (vistas: VencimientoVista[], hoy: IsoDate): LoQueViene =>
+  ({ grupos: agruparLoQueViene(vistas, hoy), resumen: resumirMes(vistas, hoy) });
 
 export const useVistas = (filtros: Filtros): Vistas => {
   const tipos = useTipos();
@@ -41,8 +44,11 @@ export const useVistas = (filtros: Filtros): Vistas => {
   const todosLosGastos = gastos.data ?? SIN_DATOS;
   const listaDeAnotados = anotados.data ?? SIN_DATOS;
   const listaDeMedios = medios.data ?? SIN_DATOS;
+  const listaDeTipos = tipos.data ?? SIN_DATOS;
   const filtrados = useMemo(() => todosLosGastos.filter((gasto) => cumpleFiltros(gasto, filtros)), [todosLosGastos, filtros]);
-  const loQueViene = useMemo(() => armarLoQueViene(filtrados, listaDeAnotados, hoy), [filtrados, listaDeAnotados, hoy]);
+  const vistas = useMemo(() => armarVistasHastaElHorizonte(filtrados, listaDeAnotados, hoy), [filtrados, listaDeAnotados, hoy]);
+  const loQueViene = useMemo(() => armarLoQueViene(vistas, hoy), [vistas, hoy]);
+  const inicio = useMemo(() => resumirInicio(vistas, listaDeTipos, hoy), [vistas, listaDeTipos, hoy]);
   const planillaDe = useCallback((anio: number): Planilla => {
     const vistas = armarVencimientos({ gastos: filtrados, anotados: listaDeAnotados, desde: `${anio}-01`, hasta: `${anio}-12`, hoy });
     return armarPlanilla({ anio, gastos: filtrados, medios: listaDeMedios, vistas });
@@ -51,11 +57,12 @@ export const useVistas = (filtros: Filtros): Vistas => {
     isLoading: consultas.some(({ isPending }) => isPending),
     isError: consultas.some(({ isError }) => isError),
     hoy,
-    tipos: tipos.data ?? SIN_DATOS,
+    tipos: listaDeTipos,
     medios: listaDeMedios,
     gastos: todosLosGastos,
     sinGastos: todosLosGastos.length === 0,
     loQueViene,
+    inicio,
     planillaDe,
   };
 };
