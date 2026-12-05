@@ -5,6 +5,7 @@ import { diasDelMes, mesesEntre } from "./domain/mes.js";
 
 const NOMBRE_DE_LISTA_MAX = 40;
 const NOMBRE_DE_GASTO_MAX = 60;
+const PERSONA_MAX = 60;
 const DIA_MAXIMO = 31;
 
 export const monedaSchema = z.enum(MONEDAS);
@@ -98,6 +99,35 @@ export const vencimientoInputSchema = z
   })
   .refine(({ pagado, monto }) => !pagado || monto !== null);
 
+export const pagoDtoSchema = z.object({
+  id: z.string(),
+  fecha: isoDateSchema,
+  pesos: z.number().positive(),
+  cambio: z.number().positive().nullable(),
+});
+
+export const deudaDtoSchema = z.object({
+  id: z.string(),
+  persona: z.string(),
+  moneda: monedaSchema,
+  total: z.number().positive(),
+  pagos: z.array(pagoDtoSchema),
+});
+
+export const deudaCreateSchema = z.object({
+  persona: z.string().trim().min(1).max(PERSONA_MAX),
+  moneda: monedaSchema,
+  total: z.number().positive(),
+});
+
+export const deudaUpdateSchema = deudaCreateSchema.partial();
+
+export const pagoInputSchema = z.object({
+  fecha: isoDateSchema,
+  pesos: z.number().positive(),
+  cambio: z.number().positive().nullable(),
+});
+
 export const meDtoSchema = z.object({
   email: z.string(),
   name: z.string(),
@@ -111,4 +141,9 @@ export type GastoCreateInput = z.infer<typeof gastoCreateSchema>;
 export type GastoUpdateInput = z.infer<typeof gastoUpdateSchema>;
 export type VencimientoDTO = z.infer<typeof vencimientoDtoSchema>;
 export type VencimientoInput = z.infer<typeof vencimientoInputSchema>;
+export type PagoDTO = z.infer<typeof pagoDtoSchema>;
+export type DeudaDTO = z.infer<typeof deudaDtoSchema>;
+export type DeudaCreateInput = z.infer<typeof deudaCreateSchema>;
+export type DeudaUpdateInput = z.infer<typeof deudaUpdateSchema>;
+export type PagoInput = z.infer<typeof pagoInputSchema>;
 export type MeDTO = z.infer<typeof meDtoSchema>;

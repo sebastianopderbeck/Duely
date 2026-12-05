@@ -8,6 +8,7 @@ import { errorMiddleware, HttpError } from "./errors.js";
 import { mediosRouter, tiposRouter } from "./routes/listas.js";
 import { createGastosRouter } from "./routes/gastos.js";
 import { createVencimientosRouter } from "./routes/vencimientos.js";
+import { createDeudasRouter } from "./routes/deudas.js";
 
 export interface AppDeps {
   google?: GoogleAuthClient;
@@ -31,6 +32,7 @@ export function createApp(
   app.use("/api/medios", mediosRouter());
   app.use("/api/gastos", createGastosRouter(now));
   app.use("/api/vencimientos", createVencimientosRouter(now));
+  app.use("/api/deudas", createDeudasRouter(now));
 
   app.use("/api", (_req, _res, next) => next(new HttpError(404, "No encontrado")));
   app.use(errorMiddleware);

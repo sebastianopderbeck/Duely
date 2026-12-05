@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  gastoCreateSchema, gastoUpdateSchema, isoDateSchema, itemListaInputSchema, mesSchema, vencimientoInputSchema,
+  deudaCreateSchema, deudaUpdateSchema, gastoCreateSchema, gastoUpdateSchema, isoDateSchema, itemListaInputSchema, mesSchema,
+  pagoInputSchema, vencimientoInputSchema,
 } from "./dtos.js";
 
 describe("gastoCreateSchema", () => {
@@ -53,5 +54,35 @@ describe("isoDateSchema y mesSchema", () => {
 describe("itemListaInputSchema", () => {
   it("rechaza un nombre vacío", () => {
     expect(itemListaInputSchema.safeParse({ nombre: " " }).success).toBe(false);
+  });
+});
+
+describe("deudaCreateSchema", () => {
+  it("recorta la persona y acepta pesos o dólares", () => {
+    expect(deudaCreateSchema.parse({ persona: "  Juan ", moneda: "USD", total: 10000 })).toEqual({ persona: "Juan", moneda: "USD", total: 10000 });
+  });
+
+  it("rechaza una persona en blanco o un total en cero", () => {
+    expect(deudaCreateSchema.safeParse({ persona: " ", moneda: "ARS", total: 1 }).success).toBe(false);
+    expect(deudaCreateSchema.safeParse({ persona: "Juan", moneda: "ARS", total: 0 }).success).toBe(false);
+  });
+});
+
+describe("deudaUpdateSchema", () => {
+  it("acepta cambiar solo una parte", () => {
+    expect(deudaUpdateSchema.parse({ total: 12000 })).toEqual({ total: 12000 });
+  });
+});
+
+describe("pagoInputSchema", () => {
+  it("acepta un pago en pesos con o sin cambio", () => {
+    expect(pagoInputSchema.safeParse({ fecha: "2026-12-05", pesos: 1400000, cambio: 1400 }).success).toBe(true);
+    expect(pagoInputSchema.safeParse({ fecha: "2026-12-05", pesos: 50000, cambio: null }).success).toBe(true);
+  });
+
+  it("rechaza pesos o cambio en cero y una fecha que no existe", () => {
+    expect(pagoInputSchema.safeParse({ fecha: "2026-12-05", pesos: 0, cambio: null }).success).toBe(false);
+    expect(pagoInputSchema.safeParse({ fecha: "2026-12-05", pesos: 1, cambio: 0 }).success).toBe(false);
+    expect(pagoInputSchema.safeParse({ fecha: "2026-02-30", pesos: 1, cambio: null }).success).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import { Schema, model, type HydratedDocument, type InferSchemaType, type Types } from "mongoose";
-import { FRECUENCIAS, MONEDAS, type GastoDTO, type ItemListaDTO, type VencimientoDTO } from "@vencimientos/shared";
+import { FRECUENCIAS, MONEDAS, type DeudaDTO, type GastoDTO, type ItemListaDTO, type VencimientoDTO } from "@vencimientos/shared";
 
 const itemListaSchema = new Schema(
   {
@@ -39,10 +39,28 @@ const vencimientoSchema = new Schema(
 );
 vencimientoSchema.index({ gastoId: 1, mes: 1 }, { unique: true });
 
+const pagoSchema = new Schema({
+  fecha: { type: String, required: true },
+  pesos: { type: Number, required: true },
+  cambio: { type: Number, default: null },
+});
+
+const deudaSchema = new Schema(
+  {
+    persona: { type: String, required: true, trim: true },
+    moneda: { type: String, enum: MONEDAS, required: true },
+    total: { type: Number, required: true },
+    pagos: { type: [pagoSchema], default: [] },
+    borradoEn: { type: Date, default: null },
+  },
+  { timestamps: true },
+);
+
 export const TipoModel = model("Tipo", itemListaSchema, "tipos");
 export const MedioModel = model("Medio", itemListaSchema, "medios");
 export const GastoModel = model("Gasto", gastoSchema, "gastos");
 export const VencimientoModel = model("Vencimiento", vencimientoSchema, "vencimientos");
+export const DeudaModel = model("Deuda", deudaSchema, "deudas");
 
 type ItemListaDoc = HydratedDocument<InferSchemaType<typeof itemListaSchema>> | (InferSchemaType<typeof itemListaSchema> & { _id: Types.ObjectId });
 type GastoDoc = HydratedDocument<InferSchemaType<typeof gastoSchema>> | (InferSchemaType<typeof gastoSchema> & { _id: Types.ObjectId });
@@ -71,4 +89,14 @@ export const toVencimientoDTO = (doc: VencimientoDoc): VencimientoDTO => ({
   pagado: doc.pagado,
   pagadoEn: doc.pagadoEn ? doc.pagadoEn.toISOString() : null,
   noSePaga: doc.noSePaga,
+});
+
+type DeudaDoc = HydratedDocument<InferSchemaType<typeof deudaSchema>>;
+
+export const toDeudaDTO = (doc: DeudaDoc): DeudaDTO => ({
+  id: doc._id.toString(),
+  persona: doc.persona,
+  moneda: doc.moneda as DeudaDTO["moneda"],
+  total: doc.total,
+  pagos: doc.pagos.map(({ _id, fecha, pesos, cambio }) => ({ id: _id.toString(), fecha, pesos, cambio: cambio ?? null })),
 });

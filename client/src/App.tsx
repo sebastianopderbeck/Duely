@@ -12,6 +12,8 @@ import { LoQueVienePage } from "./pages/LoQueVienePage.js";
 import { PlanillaPage } from "./pages/PlanillaPage.js";
 import { MisGastosPage } from "./pages/MisGastosPage.js";
 import { AjustesPage } from "./pages/AjustesPage.js";
+import { DeudasPage } from "./pages/DeudasPage.js";
+import { DeudaPage } from "./pages/DeudaPage.js";
 import { UndoToastProvider } from "./components/undo/UndoToastProvider.js";
 
 const queryClient = createAppQueryClient();
@@ -24,6 +26,8 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<PageTransition><LoQueVienePage /></PageTransition>} />
         <Route path="/planilla" element={<PageTransition><PlanillaPage /></PageTransition>} />
         <Route path="/gastos" element={<PageTransition><MisGastosPage /></PageTransition>} />
+        <Route path="/deudas" element={<PageTransition><DeudasPage /></PageTransition>} />
+        <Route path="/deudas/:id" element={<PageTransition><DeudaPage /></PageTransition>} />
         <Route path="/ajustes" element={<PageTransition><AjustesPage /></PageTransition>} />
         <Route path="*" element={<PageTransition><LoQueVienePage /></PageTransition>} />
       </Routes>

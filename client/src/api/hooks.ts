@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type {
-  GastoCreateInput, GastoDTO, GastoUpdateInput, ItemListaDTO, Mes, VencimientoDTO, VencimientoInput,
+  DeudaCreateInput, DeudaDTO, DeudaUpdateInput, GastoCreateInput, GastoDTO, GastoUpdateInput, ItemListaDTO, Mes, PagoInput, VencimientoDTO,
+  VencimientoInput,
 } from "@vencimientos/shared";
 import { anotadoOptimista, buscarAnotado, reemplazarAnotado } from "../domain/anotados.js";
 import { apiFetch } from "./client.js";
@@ -9,6 +10,7 @@ export const QK_TIPOS = ["tipos"] as const;
 export const QK_MEDIOS = ["medios"] as const;
 export const QK_GASTOS = ["gastos"] as const;
 export const QK_VENCIMIENTOS = ["vencimientos"] as const;
+export const QK_DEUDAS = ["deudas"] as const;
 
 export type KindLista = "tipos" | "medios";
 
@@ -26,6 +28,27 @@ export interface EditarGastoArgs {
 export interface RenombrarArgs {
   id: string;
   nombre: string;
+}
+
+export interface EditarDeudaArgs {
+  id: string;
+  cambios: DeudaUpdateInput;
+}
+
+export interface AnotarPagoArgs {
+  deudaId: string;
+  input: PagoInput;
+}
+
+export interface CambiarPagoArgs {
+  deudaId: string;
+  pagoId: string;
+  input: PagoInput;
+}
+
+export interface BorrarPagoArgs {
+  deudaId: string;
+  pagoId: string;
 }
 
 interface ContextoGuardar {
@@ -113,4 +136,62 @@ export const useListaMutations = (kind: KindLista) => {
     onSuccess: invalidar,
   });
   return { crear, renombrar, ordenar, quitar };
+};
+
+export const useDeudas = () => useQuery({ queryKey: QK_DEUDAS, queryFn: () => apiFetch<DeudaDTO[]>("/deudas") });
+
+export const useCrearDeuda = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: (input: DeudaCreateInput) => apiFetch<DeudaDTO>("/deudas", enviar("POST", input)),
+    onSuccess: invalidar,
+  });
+};
+
+export const useEditarDeuda = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: ({ id, cambios }: EditarDeudaArgs) => apiFetch<DeudaDTO>(`/deudas/${id}`, enviar("PATCH", cambios)),
+    onSuccess: invalidar,
+  });
+};
+
+export const useBorrarDeuda = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<void>(`/deudas/${id}`, enviar("DELETE")),
+    onSuccess: invalidar,
+  });
+};
+
+export const useRestaurarDeuda = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<DeudaDTO>(`/deudas/${id}/restaurar`, enviar("POST")),
+    onSuccess: invalidar,
+  });
+};
+
+export const useAnotarPago = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: ({ deudaId, input }: AnotarPagoArgs) => apiFetch<DeudaDTO>(`/deudas/${deudaId}/pagos`, enviar("POST", input)),
+    onSuccess: invalidar,
+  });
+};
+
+export const useCambiarPago = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: ({ deudaId, pagoId, input }: CambiarPagoArgs) => apiFetch<DeudaDTO>(`/deudas/${deudaId}/pagos/${pagoId}`, enviar("PUT", input)),
+    onSuccess: invalidar,
+  });
+};
+
+export const useBorrarPago = () => {
+  const invalidar = useInvalidar(QK_DEUDAS);
+  return useMutation({
+    mutationFn: ({ deudaId, pagoId }: BorrarPagoArgs) => apiFetch<DeudaDTO>(`/deudas/${deudaId}/pagos/${pagoId}`, enviar("DELETE")),
+    onSuccess: invalidar,
+  });
 };
