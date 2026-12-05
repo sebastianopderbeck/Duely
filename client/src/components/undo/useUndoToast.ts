@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 
 export interface UndoToastApi {
   avisar: (mensaje: string, deshacer?: () => void) => void;
-  avisarError: (mensaje: string) => void;
+  avisarError: (mensaje: string, deshacer?: () => void) => void;
 }
 
 export const UndoToastContext = createContext<UndoToastApi | null>(null);

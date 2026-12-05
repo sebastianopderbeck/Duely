@@ -25,6 +25,8 @@ export interface DeudasSeparadas {
 const CENTAVOS = 100;
 const PORCENTAJE_COMPLETO = 100;
 const PORCENTAJE_MAXIMO_SIN_SALDAR = 99;
+const PORCENTAJE_MINIMO_CON_PAGOS = 1;
+const DIFERENCIA_QUE_NO_CUENTA = new Map<Moneda, number>([["ARS", 0], ["USD", 1]]);
 
 export const redondearCentavos = (monto: number): number => Math.round(monto * CENTAVOS) / CENTAVOS;
 
@@ -35,17 +37,21 @@ export const valorDelPago = ({ pesos, cambio }: PagoDTO, moneda: Moneda): number
 
 const porcentajePagado = (pagado: number, total: number, saldada: boolean): number => {
   if (saldada) return PORCENTAJE_COMPLETO;
-  return Math.min(PORCENTAJE_MAXIMO_SIN_SALDAR, Math.round((pagado / total) * PORCENTAJE_COMPLETO));
+  if (pagado === 0) return 0;
+  const redondeado = Math.round((pagado / total) * PORCENTAJE_COMPLETO);
+  return Math.min(PORCENTAJE_MAXIMO_SIN_SALDAR, Math.max(PORCENTAJE_MINIMO_CON_PAGOS, redondeado));
 };
 
 export const resumirDeuda = ({ moneda, total, pagos }: DeudaDTO): ResumenDeuda => {
   const pagado = redondearCentavos(pagos.reduce((suma, pago) => suma + valorDelPago(pago, moneda), 0));
-  const saldada = pagado >= total;
+  const diferencia = redondearCentavos(pagado - total);
+  const casiJusto = Math.abs(diferencia) < (DIFERENCIA_QUE_NO_CUENTA.get(moneda) ?? 0);
+  const saldada = diferencia >= 0 || casiJusto;
   return {
     total,
     pagado,
-    falta: redondearCentavos(Math.max(0, total - pagado)),
-    deMas: redondearCentavos(Math.max(0, pagado - total)),
+    falta: saldada ? 0 : -diferencia,
+    deMas: diferencia > 0 && !casiJusto ? diferencia : 0,
     porcentaje: porcentajePagado(pagado, total, saldada),
     saldada,
   };
@@ -64,8 +70,10 @@ export const separarDeudas = (deudas: DeudaDTO[]): DeudasSeparadas => ({
   saldadas: deudas.filter((deuda) => resumirDeuda(deuda).saldada),
 });
 
-export const faltaEnTotal = (deudas: DeudaDTO[]): Totales =>
-  sumarPorMoneda(deudas.map((deuda) => ({ moneda: deuda.moneda, monto: resumirDeuda(deuda).falta })));
+export const faltaEnTotal = (deudas: DeudaDTO[]): Totales => {
+  const { ARS, USD } = sumarPorMoneda(deudas.map((deuda) => ({ moneda: deuda.moneda, monto: resumirDeuda(deuda).falta })));
+  return { ARS: redondearCentavos(ARS), USD: redondearCentavos(USD) };
+};
 
 export const ultimoCambio = ({ pagos }: DeudaDTO): number | null =>
   [...pagos].sort(masNuevoPrimero).find(({ cambio }) => cambio !== null)?.cambio ?? null;

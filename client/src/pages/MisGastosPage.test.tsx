@@ -6,7 +6,7 @@ import type { GastoDTO } from "@duely/shared";
 import { AHORA, DATOS, EDENOR, GASTOS, rutasDelEscenario } from "../testing/escenarioDiciembre.js";
 import { MEDIO_TRANSFERENCIA, TIPO_CASA, gasto } from "../testing/fixtures.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";
-import { llamadas, respond, stubApi, type DatosDePrueba, type Handler } from "../testing/stubApi.js";
+import { llamadas, pendiente, respond, stubApi, type DatosDePrueba, type Handler } from "../testing/stubApi.js";
 import { MisGastosPage } from "./MisGastosPage.js";
 
 interface Opciones {
@@ -160,6 +160,29 @@ describe("MisGastosPage", () => {
     expect(await screen.findByText("Listo, Edenor quedó dado de baja")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Deshacer" }));
     await waitFor(() => expect(llamadas(fetchMock, "PATCH").map(({ body }) => body)).toEqual([{ hasta: "2026-12" }, { hasta: null }]));
+  });
+
+  it("si «Deshacer» falla, lo avisa y deja intentarlo de nuevo", async () => {
+    let pedidos = 0;
+    const fetchMock = await renderGastos({
+      extra: [["PATCH /api/gastos/g-edenor", (body) => (pedidos++ === 1 ? respond({ error: "Error" }, 500) : respond({ ...EDENOR, ...(body as object) }))]],
+    });
+    const user = userEvent.setup();
+    await user.click(within(itemDe("Edenor")).getByRole("button", { name: "Ya no lo pago" }));
+    await user.click(await screen.findByRole("button", { name: "Deshacer" }));
+    const aviso = await screen.findByRole("alert");
+    expect(aviso).toHaveTextContent("No se pudo deshacer. Revisá la conexión a internet y tocá «Deshacer» de nuevo.");
+    await user.click(within(aviso).getByRole("button", { name: "Deshacer" }));
+    await waitFor(() => expect(llamadas(fetchMock, "PATCH").map(({ body }) => body)).toEqual([{ hasta: "2026-12" }, { hasta: null }, { hasta: null }]));
+  });
+
+  it("dos clics en «Ya no lo pago» lo dan de baja una sola vez", async () => {
+    const { respuesta, responder } = pendiente();
+    const fetchMock = await renderGastos({ extra: [["PATCH /api/gastos/g-edenor", () => respuesta]] });
+    await userEvent.setup().dblClick(within(itemDe("Edenor")).getByRole("button", { name: "Ya no lo pago" }));
+    responder(respond(EDENOR_DE_BAJA));
+    expect(await screen.findByText("Listo, Edenor quedó dado de baja")).toBeInTheDocument();
+    expect(llamadas(fetchMock, "PATCH")).toHaveLength(1);
   });
 
   it("uno que todavía no empezó se borra al darlo de baja", async () => {

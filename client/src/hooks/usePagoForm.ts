@@ -1,9 +1,8 @@
 import { pagoNuevo, type DeudaDTO, type IsoDate, type PagoDTO } from "@duely/shared";
 import { useAnotarPago, useBorrarPago, useCambiarPago } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
-import { mensajePagoAnotado } from "../domain/deudas.js";
+import { mensajeCambioGuardado, mensajePagoAnotado } from "../domain/deudas.js";
 import { aPagoInput, inputDelPago, validarPago, valoresDePago, type ErroresDePago, type PagoFormValues } from "../domain/pagoForm.js";
-import { GUARDADO } from "../domain/textos.js";
 import { useCamposDeFormulario } from "./useCamposDeFormulario.js";
 import { useDeshacerCon } from "./useDeshacerCon.js";
 import { useEnvioDelFormulario } from "./useEnvioDelFormulario.js";
@@ -39,11 +38,11 @@ export const usePagoForm = ({ deuda, pago, hoy, onClose }: PagoFormArgs): PagoFo
       const despues = await anotar.mutateAsync({ deudaId: deuda.id, input });
       const nuevo = pagoNuevo(deuda, despues);
       const deshacer = nuevo === null ? undefined : deshacerCon(() => borrarPago.mutateAsync({ deudaId: deuda.id, pagoId: nuevo.id }));
-      avisar(mensajePagoAnotado(despues), deshacer);
+      avisar(mensajePagoAnotado(deuda, despues), deshacer);
       return;
     }
-    await cambiarPago.mutateAsync({ deudaId: deuda.id, pagoId: pago.id, input });
-    avisar(GUARDADO, deshacerCon(() => cambiarPago.mutateAsync({ deudaId: deuda.id, pagoId: pago.id, input: inputDelPago(pago) })));
+    const corregida = await cambiarPago.mutateAsync({ deudaId: deuda.id, pagoId: pago.id, input });
+    avisar(mensajeCambioGuardado(deuda, corregida), deshacerCon(() => cambiarPago.mutateAsync({ deudaId: deuda.id, pagoId: pago.id, input: inputDelPago(pago) })));
   };
 
   const guardar = async () => {

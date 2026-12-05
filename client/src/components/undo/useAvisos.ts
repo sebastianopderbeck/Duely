@@ -24,7 +24,7 @@ export const useAvisos = (): Avisos => {
   }, []);
   const api = useMemo<UndoToastApi>(() => ({
     avisar: (mensaje, deshacer) => mostrar(mensaje, deshacer ?? null, false),
-    avisarError: (mensaje) => mostrar(mensaje, null, true),
+    avisarError: (mensaje, deshacer) => mostrar(mensaje, deshacer ?? null, true),
   }), [mostrar]);
   const cerrar = useCallback(() => setAviso(null), []);
   const deshacer = useCallback(() => {

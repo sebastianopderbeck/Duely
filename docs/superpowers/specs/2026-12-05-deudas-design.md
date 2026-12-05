@@ -26,7 +26,9 @@ Pedido del usuario (2026-12-05): una pestaña nueva, «Deudas», para anotar la 
 - **Pago:** fecha (el selector de fecha nuevo, arranca en hoy), pesos, y cambio solo si la deuda es en dólares. En una deuda en pesos el pago es el monto en pesos y no se pide cambio.
 - **Dólares de un pago:** pesos ÷ cambio, redondeado a centavos. Mientras escribe se muestra «Son US$ 1.000». Debajo del cambio: «La última vez lo anotaste a $ 1.400» (no se precarga, porque cambia todos los días).
 - **Resumen de una deuda:** «Te debe», «Ya te pagó» (con %), «Falta», con una barra que se llena animada en vez de la torta. Si pagó de más: «Te pagó US$ X de más».
-- **Saldada:** cuando lo pagado llega al total, la deuda pasa a «Ya terminaron de pagarte» (cerrado al principio) y el aviso festeja: «¡Juan terminó de pagarte!».
+- **Saldada:** cuando lo pagado llega al total, la deuda pasa a «Ya terminaron de pagarte» (cerrado al principio) y el aviso festeja: «¡Juan terminó de pagarte!». También festeja una corrección (de un pago o del total) que la termina, pero no un pago más en una que ya estaba terminada.
+- **Centavos por el cambio (decidido por el usuario):** en una deuda en dólares, si falta o sobra menos de US$ 1, cuenta como pagada: no queda «Falta US$ 0,33» ni «Te pagó US$ 0,12 de más». En pesos no hay margen.
+- **Porcentaje:** nunca 100 % mientras falte algo, y al menos 1 % si ya pagó algo.
 - **Arriba de la lista:** «Te deben US$ X y $ Y en total» (lo que falta, por moneda).
 - **Pagos en la deuda:** agrupados por mes, del más nuevo al más viejo; cada uno con «Cambiar» y «Borrar».
 - **Datos:** colección `deudas` con los pagos adentro (cada uno con su id); borrar una deuda la marca como borrada y «Deshacer» la restaura, igual que los gastos.

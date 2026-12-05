@@ -2,6 +2,7 @@ import {
   estaEnCero, faltaEnTotal, formatFecha, formatMonto, formatTotales, nombreMesCapitalizado, resumirDeuda, valorDelPago,
   type DeudaDTO, type IsoDate, type Mes, type Moneda, type PagoDTO,
 } from "@duely/shared";
+import { GUARDADO } from "./textos.js";
 
 export interface TextoPago {
   fecha: string;
@@ -73,11 +74,21 @@ export const mensajeDeudaBorrada = (persona: string): string => `Borraste la deu
 
 export const mensajePagoBorrado = (pago: PagoDTO, hoy: IsoDate): string => `Borraste el pago del ${fechaLegible(pago.fecha, hoy)}`;
 
-export const mensajePagoAnotado = (deuda: DeudaDTO): string => {
-  const { falta, saldada } = resumirDeuda(deuda);
-  if (saldada) return `¡${deuda.persona} terminó de pagarte!`;
-  return `Listo, anotado. A ${deuda.persona} le falta ${formatMonto(falta, deuda.moneda)}`;
+const ANOTADO = "Listo, anotado";
+
+const festejo = (persona: string): string => `¡${persona} terminó de pagarte!`;
+
+const terminoDePagar = (antes: DeudaDTO, despues: DeudaDTO): boolean => !resumirDeuda(antes).saldada && resumirDeuda(despues).saldada;
+
+export const mensajePagoAnotado = (antes: DeudaDTO, despues: DeudaDTO): string => {
+  if (terminoDePagar(antes, despues)) return festejo(despues.persona);
+  const { falta, saldada } = resumirDeuda(despues);
+  if (saldada) return ANOTADO;
+  return `${ANOTADO}. A ${despues.persona} le falta ${formatMonto(falta, despues.moneda)}`;
 };
+
+export const mensajeCambioGuardado = (antes: DeudaDTO, despues: DeudaDTO): string =>
+  terminoDePagar(antes, despues) ? festejo(despues.persona) : GUARDADO;
 
 const NOMBRES_DE_MONEDA = new Map<Moneda, string>([["ARS", "pesos"], ["USD", "dólares"]]);
 

@@ -2,8 +2,7 @@ import type { DeudaDTO } from "@duely/shared";
 import { useBorrarDeuda, useCrearDeuda, useEditarDeuda } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { aDeudaInput, validarDeuda, valoresDeDeuda, type DeudaFormValues, type ErroresDeDeuda } from "../domain/deudaForm.js";
-import { mensajeDeudaAgregada } from "../domain/deudas.js";
-import { GUARDADO } from "../domain/textos.js";
+import { mensajeCambioGuardado, mensajeDeudaAgregada } from "../domain/deudas.js";
 import { useCamposDeFormulario } from "./useCamposDeFormulario.js";
 import { useDeshacerCon } from "./useDeshacerCon.js";
 import { useEnvioDelFormulario } from "./useEnvioDelFormulario.js";
@@ -39,9 +38,9 @@ export const useDeudaForm = ({ deuda, onClose }: DeudaFormArgs): DeudaForm => {
       avisar(mensajeDeudaAgregada(creada.persona), deshacerCon(() => borrar.mutateAsync(creada.id)));
       return;
     }
-    await editar.mutateAsync({ id: deuda.id, cambios: input });
+    const editada = await editar.mutateAsync({ id: deuda.id, cambios: input });
     const anterior = { persona: deuda.persona, moneda: deuda.moneda, total: deuda.total };
-    avisar(GUARDADO, deshacerCon(() => editar.mutateAsync({ id: deuda.id, cambios: anterior })));
+    avisar(mensajeCambioGuardado(deuda, editada), deshacerCon(() => editar.mutateAsync({ id: deuda.id, cambios: anterior })));
   };
 
   const guardar = async () => {

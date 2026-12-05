@@ -33,7 +33,30 @@ describe("resumirDeuda", () => {
   });
 
   it("no muestra 100 % mientras falte algo", () => {
-    expect(resumirDeuda(deuda({ total: 1000.5, pagos: [pago("p1", "2026-12-01", 1400000, 1400)] })).porcentaje).toBe(99);
+    expect(resumirDeuda(deuda({ total: 1001.5, pagos: [pago("p1", "2026-12-01", 1400000, 1400)] })).porcentaje).toBe(99);
+  });
+
+  it("si ya pagó algo muestra al menos 1 %", () => {
+    expect(resumirDeuda(deuda({ pagos: [pago("p1", "2026-12-01", 14000, 1400)] })).porcentaje).toBe(1);
+  });
+
+  it("en dólares, si falta menos de US$ 1 por el cambio, ya terminó de pagar", () => {
+    expect(resumirDeuda(deuda({ total: 1000, pagos: [pago("p1", "2026-12-01", 1534000, 1534.5)] }))).toEqual({
+      total: 1000, pagado: 999.67, falta: 0, deMas: 0, porcentaje: 100, saldada: true,
+    });
+  });
+
+  it("en dólares, si falta US$ 1 o más todavía no terminó", () => {
+    expect(resumirDeuda(deuda({ total: 1001, pagos: [pago("p1", "2026-12-01", 1400000, 1400)] }))).toMatchObject({ falta: 1, porcentaje: 99, saldada: false });
+  });
+
+  it("en dólares, menos de US$ 1 de más no cuenta como pagado de más", () => {
+    expect(resumirDeuda(deuda({ total: 999.88, pagos: [pago("p1", "2026-12-01", 1400000, 1400)] }))).toMatchObject({ falta: 0, deMas: 0, saldada: true });
+  });
+
+  it("en pesos no hay margen: si faltan $ 10 todavía no terminó", () => {
+    const enPesos = deuda({ moneda: "ARS", total: 300000, pagos: [pago("p1", "2026-12-01", 299990)] });
+    expect(resumirDeuda(enPesos)).toMatchObject({ falta: 10, porcentaje: 99, saldada: false });
   });
 
   it("los centavos de varios pagos no dejan restos", () => {
@@ -67,6 +90,15 @@ describe("faltaEnTotal", () => {
     const enDolares = deuda({ pagos: DOS_PAGOS });
     const enPesos = deuda({ id: "d-marta", persona: "Marta", moneda: "ARS", total: 300000, pagos: [pago("p", "2026-12-01", 100000)] });
     expect(faltaEnTotal([enDolares, enPesos])).toEqual({ ARS: 200000, USD: 8500 });
+  });
+
+  it("la suma queda en centavos justos", () => {
+    const deudas = Array.from({ length: 10 }, (_, numero) => deuda({ id: `d-${numero}`, total: 1.1 }));
+    expect(faltaEnTotal(deudas)).toEqual({ ARS: 0, USD: 11 });
+  });
+
+  it("una deuda en dólares a la que le faltan centavos ya no suma", () => {
+    expect(faltaEnTotal([deuda({ total: 1000, pagos: [pago("p1", "2026-12-01", 1534000, 1534.5)] })])).toEqual({ ARS: 0, USD: 0 });
   });
 });
 
