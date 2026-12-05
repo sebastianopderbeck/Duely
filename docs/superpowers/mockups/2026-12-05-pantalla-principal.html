@@ -1,0 +1,137 @@
+<style>
+  .mk { background:#fbf8f3; color:#2b2622; border-radius:16px; padding:24px; font-family: system-ui, -apple-system, sans-serif; font-size:18px; line-height:1.4; max-width:980px; }
+  .mk h4 { font-size:28px; font-weight:700; margin:0 0 4px; }
+  .mk .muted { color:#6f655c; font-size:16px; }
+  .mk .tabs { display:flex; gap:6px; border-bottom:2px solid #eadfd2; margin-bottom:18px; }
+  .mk .tab { padding:12px 22px; font-size:18px; font-weight:600; color:#6f655c; border-radius:12px 12px 0 0; cursor:pointer; position:relative; top:2px; border:2px solid transparent; }
+  .mk .tab.on { color:#2f5d50; background:#fff; border-color:#eadfd2; border-bottom-color:#fff; }
+  .mk .chips { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 8px; }
+  .mk .chip { border:2px solid #d9cfc3; border-radius:999px; padding:6px 14px; font-size:16px; background:#fff; }
+  .mk .chip.on { background:#2f5d50; color:#fff; border-color:#2f5d50; }
+  .mk .grp { font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin:18px 0 8px; color:#6f655c; }
+  .mk .grp.red { color:#b3261e; }
+  .mk .row { display:flex; align-items:center; gap:16px; background:#fff; border-radius:14px; padding:14px 16px; margin-bottom:10px; border:1px solid #eadfd2; overflow:hidden; transition: background .4s, border-color .4s, opacity .4s, max-height .45s ease, padding .45s ease, margin .45s ease; max-height:160px; }
+  .mk .row.late { border:2px solid #e8a19b; background:#fff6f5; }
+  .mk .row.sug { border:2px dashed #e0b44c; background:#fffaf0; }
+  .mk .row.done { background:#e3f2e9; border-color:#9fd0b3; }
+  .mk .row.gone { max-height:0; padding-top:0; padding-bottom:0; margin-bottom:0; opacity:0; border-width:0; }
+  .mk .name { font-size:20px; font-weight:600; }
+  .mk .tags { font-size:15px; color:#6f655c; }
+  .mk .grow { flex:1; }
+  .mk .date { font-size:17px; min-width:100px; }
+  .mk .amt { font-size:20px; font-weight:700; min-width:120px; text-align:right; }
+  .mk .amt.s { color:#8a6a1c; }
+  .mk .warn { display:inline-block; margin-top:4px; font-size:14px; background:#fbecc6; color:#7a5a12; border-radius:8px; padding:2px 8px; }
+  .mk .btn { background:#2f5d50; color:#fff; border-radius:12px; padding:12px 18px; font-size:17px; font-weight:600; white-space:nowrap; cursor:pointer; border:0; }
+  .mk .btn.ghost { background:#fff; color:#2f5d50; border:2px solid #2f5d50; }
+  .mk .check { font-size:26px; color:#2f5d50; transform:scale(0); transition:transform .35s cubic-bezier(.2,1.6,.4,1); }
+  .mk .row.done .check { transform:scale(1); }
+  .mk .ask { display:none; gap:10px; align-items:center; }
+  .mk .row.asking .ask { display:flex; }
+  .mk .row.asking .pay { display:none; }
+  .mk .toast { position:sticky; bottom:12px; margin:16px auto 0; width:fit-content; background:#2b2622; color:#fff; padding:12px 18px; border-radius:12px; font-size:17px; display:flex; gap:16px; align-items:center; opacity:0; transform:translateY(12px); transition:all .3s; }
+  .mk .toast.show { opacity:1; transform:none; }
+  .mk .toast b { color:#9fd0b3; cursor:pointer; }
+  .mk .pagados { background:#eef6f1; border-radius:14px; padding:12px 16px; font-size:17px; color:#2f5d50; }
+  .mk .pagados b { font-size:20px; }
+  .mk table { width:100%; border-collapse:separate; border-spacing:0 6px; font-size:16px; }
+  .mk th { text-align:left; color:#6f655c; font-weight:600; padding:4px 10px; }
+  .mk td { background:#fff; padding:10px; border-top:1px solid #eadfd2; border-bottom:1px solid #eadfd2; }
+  .mk td:first-child { border-left:1px solid #eadfd2; border-radius:12px 0 0 12px; font-weight:600; }
+  .mk td:last-child { border-right:1px solid #eadfd2; border-radius:0 12px 12px 0; }
+  .mk td.p { background:#d9efe2; }
+  .mk td.s { background:#fffaf0; color:#8a6a1c; outline:2px dashed #e0b44c; outline-offset:-4px; }
+  .mk td.late { background:#fff6f5; color:#b3261e; }
+  .mk td.e { color:#a59a8f; }
+  .mk tr.sub td { background:#f1ebe3; font-weight:700; }
+  .mk tr.tot td { background:#2f5d50; color:#fff; font-weight:700; }
+  .mk .tiny { font-size:13px; display:block; font-weight:400; }
+  @media (prefers-reduced-motion: reduce) { .mk * { transition:none !important; } }
+</style>
+
+<h2>A con la planilla en otra pestaña</h2>
+<p class="subtitle">Este boceto se puede tocar: probá «Ya lo pagué» en Metrogas, después en el Seguro camioneta (que tiene el monto sugerido) y después cambiá a la pestaña «Planilla». Los montos son de ejemplo.</p>
+
+<div class="mk" id="mk">
+  <div class="tabs"><div class="tab on" data-t="lista">Lo que viene</div><div class="tab" data-t="planilla">Planilla</div></div>
+
+  <div id="lista">
+    <h4>¡Hola!</h4>
+    <div class="muted" id="falta">Te quedan $ 279.200 por pagar en diciembre.</div>
+    <div class="chips"><span class="chip on">Todos</span><span class="chip">Casa</span><span class="chip">Seguros</span><span class="chip">Suscripciones</span><span class="chip">Cuotas</span><span class="chip">· Visa 1234</span><span class="chip">· Efectivo</span></div>
+
+    <div class="grp red">Ya venció</div>
+    <div class="row late" data-amt="48300"><div class="grow"><div class="name">Edenor</div><div class="tags">Casa · Transferencia</div></div><div class="date">2 de dic.</div><div class="amt">$ 48.300</div><button class="btn pay">Ya lo pagué</button><span class="check">✓</span></div>
+
+    <div class="grp">Esta semana</div>
+    <div class="row" data-amt="31200"><div class="grow"><div class="name">Metrogas</div><div class="tags">Casa · Visa 1234</div></div><div class="date">9 de dic.</div><div class="amt">$ 31.200</div><button class="btn pay">Ya lo pagué</button><span class="check">✓</span></div>
+    <div class="row" data-amt="0"><div class="grow"><div class="name">Aysa</div><div class="tags">Casa · Transferencia</div></div><div class="date">≈ 11 de dic.</div><div class="amt" style="color:#a59a8f;font-weight:500">Falta el monto</div><button class="btn ghost">Anotar monto</button></div>
+
+    <div class="grp">Más adelante</div>
+    <div class="row sug" data-amt="92000" data-sug="1"><div class="grow"><div class="name">Seguro camioneta</div><div class="tags">Seguros · Visa 1234</div><span class="warn">⚠ Monto sugerido: igual que los meses anteriores</span></div><div class="date">15 de dic.</div><div class="amt s">$ 92.000</div><button class="btn pay">Ya lo pagué</button><div class="ask"><span>¿Pagaste $ 92.000?</span><button class="btn yes">Sí</button><button class="btn ghost">Fue otro monto</button></div><span class="check">✓</span></div>
+    <div class="row" data-amt="107700"><div class="grow"><div class="name">ABL</div><div class="tags">Cuotas · Efectivo</div></div><div class="date">20 de dic.</div><div class="amt">$ 107.700</div><button class="btn pay">Ya lo pagué</button><span class="check">✓</span></div>
+
+    <div class="grp">Ya pagados en diciembre</div>
+    <div class="pagados" id="pagados"><b id="npag">3</b> pagos por <b id="mpag">$ 166.600</b> · <u>ver cuáles</u></div>
+    <div class="toast" id="toast"><span id="toastTxt">Listo, Metrogas quedó pagado</span><b id="undo">Deshacer</b></div>
+  </div>
+
+  <div id="planilla" style="display:none">
+    <table>
+      <tr><th></th><th>Octubre</th><th>Noviembre</th><th>Diciembre</th><th>Enero</th></tr>
+      <tr class="sub"><td colspan="5">Visa 1234</td></tr>
+      <tr><td>Metrogas</td><td class="p">$ 27.900<span class="tiny">8 oct.</span></td><td class="p">$ 29.400<span class="tiny">10 nov.</span></td><td id="cMetro">$ 31.200<span class="tiny">9 dic.</span></td><td class="e">—</td></tr>
+      <tr><td>Seguro camioneta</td><td class="p">$ 92.000<span class="tiny">15 oct.</span></td><td class="p">$ 92.000<span class="tiny">15 nov.</span></td><td class="s" id="cSeg">⚠ $ 92.000<span class="tiny">15 dic. · sugerido</span></td><td class="s">⚠ $ 92.000<span class="tiny">15 ene. · sugerido</span></td></tr>
+      <tr class="sub"><td>Total Visa 1234</td><td>$ 119.900</td><td>$ 121.400</td><td>$ 123.200</td><td>$ 92.000</td></tr>
+      <tr class="sub"><td colspan="5">Transferencia</td></tr>
+      <tr><td>Edenor</td><td class="p">$ 44.100<span class="tiny">2 oct.</span></td><td class="p">$ 46.000<span class="tiny">3 nov.</span></td><td class="late">$ 48.300<span class="tiny">2 dic. · venció</span></td><td class="e">—</td></tr>
+      <tr><td>Aysa</td><td class="p">$ 18.500<span class="tiny">11 oct.</span></td><td class="p">$ 19.100<span class="tiny">11 nov.</span></td><td class="e">falta el monto</td><td class="e">—</td></tr>
+      <tr class="sub"><td>Total Transferencia</td><td>$ 62.600</td><td>$ 65.100</td><td>$ 48.300</td><td>—</td></tr>
+      <tr class="tot"><td>Total del mes</td><td>$ 182.500</td><td>$ 186.500</td><td>$ 171.500</td><td>$ 92.000</td></tr>
+    </table>
+    <p class="muted" style="margin-top:10px">Verde: pagado. Línea punteada amarilla: monto sugerido sin confirmar. Se hace clic en la celda para anotar el monto o pintarla.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const fmt = n => '$ ' + n.toLocaleString('es-AR');
+  let falta = 279200, npag = 3, mpag = 166600, last = null, timer = null;
+  const $ = id => document.getElementById(id);
+  const refresh = () => { $('falta').textContent = 'Te quedan ' + fmt(falta) + ' por pagar en diciembre.'; $('npag').textContent = npag; $('mpag').textContent = fmt(mpag); };
+  const markPaid = row => {
+    const amt = Number(row.dataset.amt);
+    row.classList.remove('asking','sug','late');
+    row.classList.add('done');
+    falta -= amt; npag += 1; mpag += amt; refresh();
+    const name = row.querySelector('.name').textContent;
+    if (name === 'Metrogas') { $('cMetro').className = 'p'; }
+    if (name === 'Seguro camioneta') { $('cSeg').className = 'p'; $('cSeg').innerHTML = '$ 92.000<span class="tiny">15 dic.</span>'; }
+    $('toastTxt').textContent = 'Listo, ' + name + ' quedó pagado';
+    $('toast').classList.add('show');
+    last = row;
+    setTimeout(() => row.classList.add('gone'), 900);
+    clearTimeout(timer); timer = setTimeout(() => $('toast').classList.remove('show'), 5000);
+  };
+  document.querySelectorAll('#mk .row .pay').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const row = b.closest('.row');
+    if (row.dataset.sug) { row.classList.add('asking'); return; }
+    markPaid(row);
+  }));
+  document.querySelectorAll('#mk .row .yes').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); markPaid(b.closest('.row')); }));
+  $('undo').addEventListener('click', () => {
+    if (!last) return;
+    const amt = Number(last.dataset.amt);
+    last.classList.remove('gone','done');
+    if (last.dataset.sug) last.classList.add('sug');
+    falta += amt; npag -= 1; mpag -= amt; refresh();
+    $('toast').classList.remove('show'); last = null;
+  });
+  document.querySelectorAll('#mk .tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('#mk .tab').forEach(x => x.classList.toggle('on', x === t));
+    $('lista').style.display = t.dataset.t === 'lista' ? '' : 'none';
+    $('planilla').style.display = t.dataset.t === 'planilla' ? '' : 'none';
+  }));
+})();
+</script>

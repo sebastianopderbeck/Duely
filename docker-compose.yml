@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: vencimientos-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27019:27017"
+    volumes:
+      - vencimientos-mongo-data:/data/db
+volumes:
+  vencimientos-mongo-data:
