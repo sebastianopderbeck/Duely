@@ -16,7 +16,7 @@ export const BarraDePago = ({ porcentaje, etiqueta }: BarraDePagoProps) => (
     aria-valuenow={porcentaje}
     aria-valuemin={0}
     aria-valuemax={100}
-    sx={{ height: ALTO_DE_BARRA, borderRadius: 999, bgcolor: PALETA.noSePaga, overflow: "hidden" }}
+    sx={{ height: ALTO_DE_BARRA, borderRadius: 999, bgcolor: PALETA.noSePaga, border: `1px solid ${PALETA.textoSecundario}`, overflow: "hidden" }}
   >
     <motion.div
       initial={{ width: 0 }}
