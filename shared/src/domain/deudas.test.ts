@@ -92,6 +92,11 @@ describe("faltaEnTotal", () => {
     expect(faltaEnTotal([enDolares, enPesos])).toEqual({ ARS: 200000, USD: 8500 });
   });
 
+  it("la suma queda en centavos justos", () => {
+    const deudas = Array.from({ length: 10 }, (_, numero) => deuda({ id: `d-${numero}`, total: 1.1 }));
+    expect(faltaEnTotal(deudas)).toEqual({ ARS: 0, USD: 11 });
+  });
+
   it("una deuda en dólares a la que le faltan centavos ya no suma", () => {
     expect(faltaEnTotal([deuda({ total: 1000, pagos: [pago("p1", "2026-12-01", 1534000, 1534.5)] })])).toEqual({ ARS: 0, USD: 0 });
   });

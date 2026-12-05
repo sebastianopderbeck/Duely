@@ -70,8 +70,10 @@ export const separarDeudas = (deudas: DeudaDTO[]): DeudasSeparadas => ({
   saldadas: deudas.filter((deuda) => resumirDeuda(deuda).saldada),
 });
 
-export const faltaEnTotal = (deudas: DeudaDTO[]): Totales =>
-  sumarPorMoneda(deudas.map((deuda) => ({ moneda: deuda.moneda, monto: resumirDeuda(deuda).falta })));
+export const faltaEnTotal = (deudas: DeudaDTO[]): Totales => {
+  const { ARS, USD } = sumarPorMoneda(deudas.map((deuda) => ({ moneda: deuda.moneda, monto: resumirDeuda(deuda).falta })));
+  return { ARS: redondearCentavos(ARS), USD: redondearCentavos(USD) };
+};
 
 export const ultimoCambio = ({ pagos }: DeudaDTO): number | null =>
   [...pagos].sort(masNuevoPrimero).find(({ cambio }) => cambio !== null)?.cambio ?? null;
