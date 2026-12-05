@@ -41,6 +41,20 @@ describe("sugerirFecha", () => {
     expect(sugerirFecha("2026-12", [], null)).toBe("2026-12-31");
   });
 
+  it("un día 31 recortado en febrero vuelve a su día en marzo", () => {
+    const febrero = [anotado("2027-02", 1, { fecha: "2027-02-28" })];
+    expect(sugerirFecha("2027-03", febrero, 31)).toBe("2027-03-31");
+    expect(sugerirFecha("2027-03", febrero, 30)).toBe("2027-03-30");
+  });
+
+  it("sin día habitual, un fin de mes sigue siendo fin de mes", () => {
+    expect(sugerirFecha("2027-03", [anotado("2027-02", 1, { fecha: "2027-02-28" })], null)).toBe("2027-03-31");
+  });
+
+  it("si el día habitual es el mismo que el fin de un mes corto, lo respeta", () => {
+    expect(sugerirFecha("2027-03", [anotado("2027-02", 1, { fecha: "2027-02-28" })], 28)).toBe("2027-03-28");
+  });
+
   it("prefiere el último vencimiento con fecha antes que el día habitual", () => {
     expect(sugerirFecha("2026-12", [anotado("2026-10", 1, { fecha: "2026-10-08" }), anotado("2026-11", 1, { fecha: "2026-11-12" })], 3)).toBe("2026-12-12");
   });
