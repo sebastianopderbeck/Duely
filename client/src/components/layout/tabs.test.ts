@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { AJUSTES_PATH, TABS, tabActiva } from "./tabs.js";
 
 describe("pestañas", () => {
-  it("son Lo que viene, Planilla, Mis gastos y Deudas, en ese orden", () => {
+  it("son Resumen, Lo que viene, Planilla, Mis gastos y Deudas, en ese orden", () => {
     expect(TABS).toEqual([
-      { path: "/", label: "Lo que viene" },
+      { path: "/", label: "Resumen" },
+      { path: "/lo-que-viene", label: "Lo que viene" },
       { path: "/planilla", label: "Planilla" },
       { path: "/gastos", label: "Mis gastos" },
       { path: "/deudas", label: "Deudas" },
@@ -14,6 +15,7 @@ describe("pestañas", () => {
 
   it.each([
     ["/", "/"],
+    ["/lo-que-viene", "/lo-que-viene"],
     ["/planilla", "/planilla"],
     ["/gastos", "/gastos"],
     ["/deudas", "/deudas"],
