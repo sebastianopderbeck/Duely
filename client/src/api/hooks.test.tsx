@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { QueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import type { VencimientoDTO } from "@vencimientos/shared";
+import { createAppQueryClient } from "../auth/queryClient.js";
 import { anotado, gasto } from "../testing/fixtures.js";
 import { crearWrapper } from "../testing/renderWithProviders.js";
 import { llamadas, pendiente, respond, stubApi } from "../testing/stubApi.js";
@@ -11,7 +12,7 @@ const NOVIEMBRE = anotado("2026-11", 48300, { gastoId: "g1", fecha: "2026-11-20"
 const PAGO = { fecha: "2026-12-20", monto: 50000, pagado: true, noSePaga: false };
 
 const clienteConAnotados = (anotados: VencimientoDTO[]): QueryClient => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = createAppQueryClient();
   client.setQueryData(QK_VENCIMIENTOS, anotados);
   return client;
 };

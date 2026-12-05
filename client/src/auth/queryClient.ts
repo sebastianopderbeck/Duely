@@ -7,7 +7,7 @@ export const createAppQueryClient = (): QueryClient => {
     if (error instanceof UnauthorizedError) client.setQueryData(ME_QUERY_KEY, null);
   };
   const client: QueryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+    defaultOptions: { queries: { retry: false, networkMode: "always" }, mutations: { networkMode: "always" } },
     queryCache: new QueryCache({ onError: signOutOnUnauthorized }),
     mutationCache: new MutationCache({ onError: signOutOnUnauthorized }),
   });

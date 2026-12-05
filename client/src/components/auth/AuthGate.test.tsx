@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
+import { onlineManager } from "@tanstack/react-query";
 import type { MeDTO } from "@vencimientos/shared";
 import { renderWithProviders } from "../../testing/renderWithProviders.js";
 import { AuthGate } from "./AuthGate.js";
@@ -16,6 +17,7 @@ const stubFetch = (handler: () => Response | Promise<Response>) => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  onlineManager.setOnline(true);
 });
 
 describe("AuthGate", () => {
@@ -41,6 +43,13 @@ describe("AuthGate", () => {
 
   it("si el server falla lo avisa con un mensaje claro", async () => {
     stubFetch(() => respond({ error: "Error interno" }, 500));
+    renderWithProviders(<AuthGate><p>app</p></AuthGate>);
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo abrir la app. Revisá la conexión a internet y recargá la página.");
+  });
+
+  it("sin internet no se queda cargando: avisa que revise la conexión", async () => {
+    onlineManager.setOnline(false);
+    stubFetch(() => Promise.reject(new TypeError("Failed to fetch")));
     renderWithProviders(<AuthGate><p>app</p></AuthGate>);
     expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo abrir la app. Revisá la conexión a internet y recargá la página.");
   });

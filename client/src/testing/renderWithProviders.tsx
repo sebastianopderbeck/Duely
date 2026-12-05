@@ -1,11 +1,12 @@
 import { useState, type ReactElement, type ReactNode } from "react";
 import { render, type RenderResult } from "@testing-library/react";
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { theme } from "../theme.js";
 import { ROUTER_FUTURE } from "../routerFuture.js";
 import { UndoToastProvider } from "../components/undo/UndoToastProvider.js";
+import { createAppQueryClient } from "../auth/queryClient.js";
 
 interface ProvidersProps {
   children: ReactNode;
@@ -14,7 +15,7 @@ interface ProvidersProps {
 }
 
 const Providers = ({ children, route, queryClient }: ProvidersProps) => {
-  const [client] = useState(() => queryClient ?? new QueryClient({ defaultOptions: { queries: { retry: false } } }));
+  const [client] = useState(() => queryClient ?? createAppQueryClient());
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { onlineManager } from "@tanstack/react-query";
 import { AVISO_SUGERIDO, ERROR_GUARDAR } from "../domain/textos.js";
 import { MEDIOS, TIPOS } from "../testing/fixtures.js";
 import { AHORA, DATOS, METROGAS_DICIEMBRE, NETFLIX, NETFLIX_DICIEMBRE, rutasDelEscenario } from "../testing/escenarioDiciembre.js";
@@ -26,6 +27,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  onlineManager.setOnline(true);
 });
 
 describe("LoQueVienePage", () => {
@@ -92,6 +94,18 @@ describe("LoQueVienePage", () => {
     renderPagina([[RUTA_METROGAS, () => respond({ error: "Error interno" }, 500)]]);
     const user = userEvent.setup();
     await screen.findByRole("listitem", { name: "Metrogas" });
+
+    await user.click(within(fila("Metrogas")).getByRole("button", { name: "Ya lo pagué" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(ERROR_GUARDAR);
+    expect(await within(await screen.findByRole("listitem", { name: "Metrogas" })).findByRole("button", { name: "Ya lo pagué" })).toBeEnabled();
+  });
+
+  it("sin internet, «Ya lo pagué» no queda pintado: la fila vuelve y avisa qué hacer", async () => {
+    renderPagina([[RUTA_METROGAS, () => Promise.reject(new TypeError("Failed to fetch"))]]);
+    const user = userEvent.setup();
+    await screen.findByRole("listitem", { name: "Metrogas" });
+    onlineManager.setOnline(false);
 
     await user.click(within(fila("Metrogas")).getByRole("button", { name: "Ya lo pagué" }));
 

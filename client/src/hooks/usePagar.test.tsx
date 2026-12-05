@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QueryClient } from "@tanstack/react-query";
 import { claveVencimiento } from "@vencimientos/shared";
 import { QK_VENCIMIENTOS } from "../api/hooks.js";
+import { createAppQueryClient } from "../auth/queryClient.js";
 import { ERROR_GUARDAR } from "../domain/textos.js";
 import { anotado, vista } from "../testing/fixtures.js";
 import { AHORA, METROGAS, METROGAS_DICIEMBRE, NETFLIX, NETFLIX_DICIEMBRE } from "../testing/escenarioDiciembre.js";
@@ -17,7 +17,7 @@ const CLAVE_METROGAS = claveVencimiento(METROGAS.id, "2026-12");
 const RUTA_METROGAS = "PUT /api/vencimientos/g-metrogas/2026-12";
 
 const renderPagar = () => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = createAppQueryClient();
   client.setQueryData(QK_VENCIMIENTOS, [METROGAS_DICIEMBRE, NETFLIX_DICIEMBRE]);
   return renderHook(() => usePagar(), { wrapper: crearWrapper({ client }) });
 };
