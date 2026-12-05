@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ERROR_GUARDAR } from "../domain/textos.js";
+import { motivoDelError } from "../domain/errores.js";
 
 export interface EnvioDelFormulario {
   guardando: boolean;
@@ -20,8 +20,8 @@ export const useEnvioDelFormulario = (onClose: () => void): EnvioDelFormulario =
     try {
       await accion();
       onClose();
-    } catch {
-      setErrorAlGuardar(ERROR_GUARDAR);
+    } catch (error: unknown) {
+      setErrorAlGuardar(motivoDelError(error));
     } finally {
       enviando.current = false;
       setGuardando(false);

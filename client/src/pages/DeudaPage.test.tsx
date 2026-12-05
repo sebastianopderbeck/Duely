@@ -119,6 +119,16 @@ describe("DeudaPage", () => {
     expect(llamadas(fetchMock, "DELETE")).toHaveLength(1);
   });
 
+  it("si el pago ya no existe, el formulario lo dice en vez de culpar a internet", async () => {
+    await renderDeuda();
+    const user = userEvent.setup();
+    await screen.findByRole("listitem", { name: PAGO_DE_DICIEMBRE });
+    await user.click(within(filaDePago(PAGO_DE_DICIEMBRE)).getByRole("button", { name: "Cambiar" }));
+    const dialogo = await screen.findByRole("dialog", { name: "Cambiar el pago de Juan" });
+    await user.click(within(dialogo).getByRole("button", { name: "Guardar" }));
+    expect(await within(dialogo).findByText("No se pudo guardar porque ya no está: puede que lo hayas borrado. Cerrá esta ventana y fijate en la lista.")).toBeInTheDocument();
+  });
+
   it("cambiar la deuda con pagos no deja cambiar la moneda", async () => {
     const fetchMock = await renderDeuda([JUAN], [["PATCH /api/deudas/d-juan", () => respond({ ...JUAN, total: 12000 })]]);
     const user = userEvent.setup();
