@@ -145,6 +145,32 @@ describe("DeudaPage", () => {
     expect(await within(dialogo).findByText("No se pudo guardar porque ya no está: puede que lo hayas borrado. Cerrá esta ventana y fijate en la lista.")).toBeInTheDocument();
   });
 
+  it("cambiar un pago que termina la deuda lo festeja", async () => {
+    const pagada: DeudaDTO = { ...JUAN, pagos: [JUAN.pagos[0], pago("p2", "2026-12-03", 13500000, 1500)] };
+    await renderDeuda([JUAN], [["PUT /api/deudas/d-juan/pagos/p2", () => respond(pagada)]]);
+    const user = userEvent.setup();
+    await screen.findByRole("listitem", { name: PAGO_DE_DICIEMBRE });
+    await user.click(within(filaDePago(PAGO_DE_DICIEMBRE)).getByRole("button", { name: "Cambiar" }));
+    const dialogo = await screen.findByRole("dialog", { name: "Cambiar el pago de Juan" });
+    const pesos = within(dialogo).getByLabelText("¿Cuántos pesos te dio?");
+    await user.clear(pesos);
+    await user.type(pesos, "13.500.000");
+    await user.click(within(dialogo).getByRole("button", { name: "Guardar" }));
+    expect(await screen.findByText("¡Juan terminó de pagarte!")).toBeInTheDocument();
+  });
+
+  it("bajar el total hasta lo que ya pagó lo festeja", async () => {
+    await renderDeuda([JUAN], [["PATCH /api/deudas/d-juan", () => respond({ ...JUAN, total: 1500 })]]);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Cambiar la deuda" }));
+    const dialogo = await screen.findByRole("dialog", { name: "Cambiar la deuda de Juan" });
+    const total = within(dialogo).getByLabelText("¿Cuánto te debe en total?");
+    await user.clear(total);
+    await user.type(total, "1.500");
+    await user.click(within(dialogo).getByRole("button", { name: "Guardar" }));
+    expect(await screen.findByText("¡Juan terminó de pagarte!")).toBeInTheDocument();
+  });
+
   it("cambiar la deuda con pagos no deja cambiar la moneda", async () => {
     const fetchMock = await renderDeuda([JUAN], [["PATCH /api/deudas/d-juan", () => respond({ ...JUAN, total: 12000 })]]);
     const user = userEvent.setup();

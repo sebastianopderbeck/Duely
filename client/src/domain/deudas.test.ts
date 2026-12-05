@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { DeudaDTO, PagoDTO } from "@duely/shared";
 import {
-  RUTA_DEUDAS, SIN_DEUDAS, encabezadoDeDeudas, etiquetaBarra, etiquetaPago, mensajeDeudaAgregada, preguntaPesos, textoMonedaFija, mensajeDeudaBorrada, mensajePagoAnotado, mensajePagoBorrado, rutaDeuda, textoFalta, textoPagado, textoPago,
+  RUTA_DEUDAS, SIN_DEUDAS, encabezadoDeDeudas, etiquetaBarra, etiquetaPago, mensajeCambioGuardado, mensajeDeudaAgregada, preguntaPesos, textoMonedaFija, mensajeDeudaBorrada, mensajePagoAnotado, mensajePagoBorrado, rutaDeuda, textoFalta, textoPagado, textoPago,
   textoTeDeben, textoTotal, tituloDeudaForm, tituloMesDePagos, tituloPagoForm, tituloSaldadas,
 } from "./deudas.js";
 
 const pago = (id: string, fecha: string, pesos: number, cambio: number | null = null): PagoDTO => ({ id, fecha, pesos, cambio });
 const JUAN: DeudaDTO = { id: "d-juan", persona: "Juan", moneda: "USD", total: 10000, pagos: [pago("p1", "2026-11-20", 1400000, 1400), pago("p2", "2026-12-03", 750000, 1500)] };
 const MARTA: DeudaDTO = { id: "d-marta", persona: "Marta", moneda: "ARS", total: 300000, pagos: [pago("p3", "2026-12-01", 100000)] };
+const PEDRO_SALDADA: DeudaDTO = { id: "d-pedro", persona: "Pedro", moneda: "USD", total: 1000, pagos: [pago("p4", "2026-10-10", 1400000, 1400)] };
 const HOY = "2026-12-05";
 
 describe("rutas", () => {
@@ -80,8 +81,18 @@ describe("formularios y avisos", () => {
   });
 
   it("al anotar un pago dice cuánto, y festeja si terminó de pagar", () => {
-    expect(mensajePagoAnotado(JUAN)).toBe("Listo, anotado. A Juan le falta US$ 8.500");
-    expect(mensajePagoAnotado({ ...JUAN, total: 1500 })).toBe("¡Juan terminó de pagarte!");
+    expect(mensajePagoAnotado(JUAN, JUAN)).toBe("Listo, anotado. A Juan le falta US$ 8.500");
+    expect(mensajePagoAnotado(JUAN, { ...JUAN, total: 1500 })).toBe("¡Juan terminó de pagarte!");
+  });
+
+  it("un pago más a una deuda que ya estaba pagada no vuelve a festejar", () => {
+    expect(mensajePagoAnotado(PEDRO_SALDADA, PEDRO_SALDADA)).toBe("Listo, anotado");
+  });
+
+  it("una corrección que termina la deuda festeja, y si no, avisa que guardó", () => {
+    expect(mensajeCambioGuardado(JUAN, { ...JUAN, total: 1500 })).toBe("¡Juan terminó de pagarte!");
+    expect(mensajeCambioGuardado(JUAN, { ...JUAN, total: 12000 })).toBe("Listo, guardado");
+    expect(mensajeCambioGuardado(PEDRO_SALDADA, { ...PEDRO_SALDADA, total: 900 })).toBe("Listo, guardado");
   });
 });
 
