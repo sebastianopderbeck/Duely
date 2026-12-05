@@ -5,10 +5,11 @@ import { Route, Routes } from "react-router-dom";
 import type { DeudaDTO } from "@duely/shared";
 import { JUAN, pago } from "../testing/deudas.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";
-import { llamadas, respond, stubApi, type Handler } from "../testing/stubApi.js";
+import { llamadas, pendiente, respond, stubApi, type Handler } from "../testing/stubApi.js";
 import { DeudaPage } from "./DeudaPage.js";
 
 const AHORA = new Date("2026-12-05T15:00:00Z");
+const PAGO_DE_DICIEMBRE = "Pago del 3 de dic.";
 
 const renderDeuda = async (deudas: DeudaDTO[] = [JUAN], extra: [string, Handler][] = [], id = JUAN.id) => {
   const fetchMock = stubApi(new Map<string, Handler>([["GET /api/deudas", () => respond(deudas)], ...extra]));
@@ -92,6 +93,30 @@ describe("DeudaPage", () => {
     expect(await screen.findByText("Borraste la deuda de Juan")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Deshacer" }));
     await waitFor(() => expect(llamadas(fetchMock, "POST").map(({ url }) => url)).toEqual(["/api/deudas/d-juan/restaurar"]));
+  });
+
+  it("dos clics en «Borrar» borran el pago una sola vez", async () => {
+    const { respuesta, responder } = pendiente();
+    let pedidos = 0;
+    const fetchMock = await renderDeuda([JUAN], [
+      ["DELETE /api/deudas/d-juan/pagos/p2", () => (pedidos++ === 0 ? respuesta : respond({ error: "No encontrado" }, 404))],
+    ]);
+    const user = userEvent.setup();
+    await screen.findByRole("listitem", { name: PAGO_DE_DICIEMBRE });
+    await user.dblClick(within(filaDePago(PAGO_DE_DICIEMBRE)).getByRole("button", { name: "Borrar" }));
+    responder(respond({ ...JUAN, pagos: [JUAN.pagos[0]] }));
+    expect(await screen.findByText("Borraste el pago del 3 de dic.")).toBeInTheDocument();
+    expect(llamadas(fetchMock, "DELETE")).toHaveLength(1);
+  });
+
+  it("dos clics en «Borrar la deuda» la borran una sola vez", async () => {
+    const { respuesta, responder } = pendiente();
+    const fetchMock = await renderDeuda([JUAN], [["DELETE /api/deudas/d-juan", () => respuesta]]);
+    const user = userEvent.setup();
+    await user.dblClick(await screen.findByRole("button", { name: "Borrar la deuda" }));
+    responder(respond(null, 204));
+    expect(await screen.findByText("Borraste la deuda de Juan")).toBeInTheDocument();
+    expect(llamadas(fetchMock, "DELETE")).toHaveLength(1);
   });
 
   it("cambiar la deuda con pagos no deja cambiar la moneda", async () => {

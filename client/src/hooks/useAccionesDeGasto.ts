@@ -1,9 +1,9 @@
-import { useRef } from "react";
 import type { GastoDTO, Mes } from "@duely/shared";
 import { useBorrarGasto, useEditarGasto, useRestaurarGasto } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { formaDeBaja, mensajeBorrado, mensajeDeBaja, mensajeVuelve } from "../domain/misGastos.js";
 import { ERROR_GUARDAR } from "../domain/textos.js";
+import { useSinRepetir } from "./useSinRepetir.js";
 
 export interface AccionesDeGasto {
   darDeBaja: (gasto: GastoDTO) => void;
@@ -16,18 +16,16 @@ export const useAccionesDeGasto = (mesActual: Mes): AccionesDeGasto => {
   const borrarGasto = useBorrarGasto();
   const restaurar = useRestaurarGasto();
   const { avisar, avisarError } = useUndoToast();
-  const enCurso = useRef(new Set<string>());
+  const sinRepetir = useSinRepetir();
 
-  const ejecutar = (gasto: GastoDTO, accion: () => Promise<unknown>, mensaje: string, deshacer: () => Promise<unknown>) => {
-    if (enCurso.current.has(gasto.id)) return;
-    enCurso.current.add(gasto.id);
-    accion()
-      .then(() => avisar(mensaje, () => {
-        deshacer().catch(() => avisarError(ERROR_GUARDAR));
-      }))
-      .catch(() => avisarError(ERROR_GUARDAR))
-      .finally(() => enCurso.current.delete(gasto.id));
-  };
+  const ejecutar = (gasto: GastoDTO, accion: () => Promise<unknown>, mensaje: string, deshacer: () => Promise<unknown>) =>
+    sinRepetir(gasto.id, () =>
+      accion()
+        .then(() => avisar(mensaje, () => {
+          deshacer().catch(() => avisarError(ERROR_GUARDAR));
+        }))
+        .catch(() => avisarError(ERROR_GUARDAR)),
+    );
 
   const cambiarHasta = (gasto: GastoDTO, hasta: Mes | null, mensaje: string) =>
     ejecutar(
