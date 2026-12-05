@@ -3,6 +3,7 @@ import { useBorrarGasto, useEditarGasto, useRestaurarGasto } from "../api/hooks.
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { formaDeBaja, mensajeBorrado, mensajeDeBaja, mensajeVuelve } from "../domain/misGastos.js";
 import { ERROR_GUARDAR } from "../domain/textos.js";
+import { useDeshacerCon } from "./useDeshacerCon.js";
 import { useSinRepetir } from "./useSinRepetir.js";
 
 export interface AccionesDeGasto {
@@ -16,14 +17,13 @@ export const useAccionesDeGasto = (mesActual: Mes): AccionesDeGasto => {
   const borrarGasto = useBorrarGasto();
   const restaurar = useRestaurarGasto();
   const { avisar, avisarError } = useUndoToast();
+  const deshacerCon = useDeshacerCon();
   const sinRepetir = useSinRepetir();
 
   const ejecutar = (gasto: GastoDTO, accion: () => Promise<unknown>, mensaje: string, deshacer: () => Promise<unknown>) =>
     sinRepetir(gasto.id, () =>
       accion()
-        .then(() => avisar(mensaje, () => {
-          deshacer().catch(() => avisarError(ERROR_GUARDAR));
-        }))
+        .then(() => avisar(mensaje, deshacerCon(deshacer)))
         .catch(() => avisarError(ERROR_GUARDAR)),
     );
 

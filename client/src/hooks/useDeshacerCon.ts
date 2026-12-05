@@ -1,9 +1,12 @@
 import { useUndoToast } from "../components/undo/useUndoToast.js";
-import { ERROR_GUARDAR } from "../domain/textos.js";
+import { ERROR_DESHACER } from "../domain/errores.js";
 
-export const useDeshacerCon = () => {
+export type DeshacerCon = (accion: () => Promise<unknown>) => () => void;
+
+export const useDeshacerCon = (): DeshacerCon => {
   const { avisarError } = useUndoToast();
-  return (accion: () => Promise<unknown>) => () => {
-    accion().catch(() => avisarError(ERROR_GUARDAR));
+  const deshacerCon: DeshacerCon = (accion) => () => {
+    accion().catch(() => avisarError(ERROR_DESHACER, deshacerCon(accion)));
   };
+  return deshacerCon;
 };

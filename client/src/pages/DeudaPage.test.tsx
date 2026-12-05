@@ -119,6 +119,22 @@ describe("DeudaPage", () => {
     expect(llamadas(fetchMock, "DELETE")).toHaveLength(1);
   });
 
+  it("si «Deshacer» falla, lo avisa y deja intentarlo de nuevo", async () => {
+    let intentos = 0;
+    const fetchMock = await renderDeuda([JUAN], [
+      ["DELETE /api/deudas/d-juan/pagos/p2", () => respond({ ...JUAN, pagos: [JUAN.pagos[0]] })],
+      ["POST /api/deudas/d-juan/pagos", () => (intentos++ === 0 ? respond({ error: "Error" }, 500) : respond(JUAN, 201))],
+    ]);
+    const user = userEvent.setup();
+    await screen.findByRole("listitem", { name: PAGO_DE_DICIEMBRE });
+    await user.click(within(filaDePago(PAGO_DE_DICIEMBRE)).getByRole("button", { name: "Borrar" }));
+    await user.click(await screen.findByRole("button", { name: "Deshacer" }));
+    const aviso = await screen.findByRole("alert");
+    expect(aviso).toHaveTextContent("No se pudo deshacer. Revisá la conexión a internet y tocá «Deshacer» de nuevo.");
+    await user.click(within(aviso).getByRole("button", { name: "Deshacer" }));
+    await waitFor(() => expect(llamadas(fetchMock, "POST")).toHaveLength(2));
+  });
+
   it("si el pago ya no existe, el formulario lo dice en vez de culpar a internet", async () => {
     await renderDeuda();
     const user = userEvent.setup();
