@@ -1,4 +1,4 @@
-import { estaEnCero, formatTotales, mesDe, nombreMes, type IsoDate, type Mes, type ResumenDelMes, type VencimientoVista } from "@vencimientos/shared";
+import { estaEnCero, formatTotales, mesDe, nombreMes, type IsoDate, type Mes, type ResumenDelMes, type VencimientoVista } from "@duely/shared";
 
 export const ERROR_GUARDAR = "No se pudo guardar. Revisá la conexión a internet y probá de nuevo.";
 export const AVISO_SUGERIDO = "⚠ Monto sugerido: igual que los meses anteriores";

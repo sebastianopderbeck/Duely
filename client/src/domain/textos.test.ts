@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TOTALES_EN_CERO } from "@vencimientos/shared";
+import { TOTALES_EN_CERO } from "@duely/shared";
 import { gasto, resumen, vista } from "../testing/fixtures.js";
 import {
   AVISO_SUGERIDO,

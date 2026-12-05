@@ -1,10 +1,10 @@
 {
-  "name": "@vencimientos/server",
+  "name": "@duely/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@vencimientos/shared": "*",
+    "@duely/shared": "*",
     "cookie-parser": "^1.4.7",
     "express": "^4.21.0",
     "google-auth-library": "^11.3.1",

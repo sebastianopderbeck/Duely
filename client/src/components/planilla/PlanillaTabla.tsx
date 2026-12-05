@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
 import { motion } from "framer-motion";
-import { mesDe, nombreMesCapitalizado, type IsoDate, type Planilla, type TotalMes, type VencimientoVista } from "@vencimientos/shared";
+import { mesDe, nombreMesCapitalizado, type IsoDate, type Planilla, type TotalMes, type VencimientoVista } from "@duely/shared";
 import { textoTotalMes } from "../../domain/celdaPlanilla.js";
 import { COLUMNA_GASTO, TOTAL_DEL_MES, mesParaVer, totalDe } from "../../domain/planilla.js";
 import { useScrollAlMes } from "../../hooks/useScrollAlMes.js";

@@ -3,7 +3,7 @@ import {
   agruparLoQueViene, armarPlanilla, armarVencimientos, cumpleFiltros, hoyEnArgentina, rangoLoQueViene, resumirMes,
   type Filtros, type GastoDTO, type GrupoLoQueViene, type IsoDate, type ItemListaDTO, type Planilla, type ResumenDelMes,
   type VencimientoDTO,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 import { useAnotados, useGastos, useMedios, useTipos } from "../api/hooks.js";
 
 export interface LoQueViene {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Types } from "mongoose";
-import { MEDIOS_INICIALES, TIPOS_INICIALES } from "@vencimientos/shared";
+import { MEDIOS_INICIALES, TIPOS_INICIALES } from "@duely/shared";
 import { withDb } from "../testing/withDb.js";
 import { GastoModel, MedioModel, TipoModel } from "../db/models.js";
 import { sembrarListasIniciales } from "./sembrarListas.js";

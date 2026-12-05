@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Box, ButtonBase, Collapse, Typography } from "@mui/material";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { tituloSaldadas } from "../../domain/deudas.js";
 import { DeudaCard } from "./DeudaCard.js";
 import { ESTILO_LISTA_DE_DEUDAS } from "./estilos.js";

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { ERROR_GUARDAR } from "../domain/textos.js";
 import { DEUDAS, JUAN, MARTA, pago } from "../testing/deudas.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";

@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { GastoDTO } from "@vencimientos/shared";
+import type { GastoDTO } from "@duely/shared";
 import { AHORA, DATOS, EDENOR, GASTOS, rutasDelEscenario } from "../testing/escenarioDiciembre.js";
 import { MEDIO_TRANSFERENCIA, TIPO_CASA, gasto } from "../testing/fixtures.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";

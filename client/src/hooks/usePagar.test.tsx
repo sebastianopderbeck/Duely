@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { claveVencimiento } from "@vencimientos/shared";
+import { claveVencimiento } from "@duely/shared";
 import { QK_VENCIMIENTOS } from "../api/hooks.js";
 import { createAppQueryClient } from "../auth/queryClient.js";
 import { ERROR_GUARDAR } from "../domain/textos.js";

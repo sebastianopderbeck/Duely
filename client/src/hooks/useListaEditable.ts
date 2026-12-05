@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import { useListaMutations, type KindLista } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { insertarEn, mensajeDeErrorAlQuitar, mensajeQuitado, moverItem, ordenarSegun, type Direccion } from "../domain/listas.js";

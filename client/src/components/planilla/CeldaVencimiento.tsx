@@ -1,6 +1,6 @@
 import { ButtonBase, TableCell, Typography } from "@mui/material";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import type { IsoDate, VencimientoVista } from "@vencimientos/shared";
+import type { IsoDate, VencimientoVista } from "@duely/shared";
 import { contenidoCelda, etiquetaCelda } from "../../domain/celdaPlanilla.js";
 import { PALETA, coloresDe } from "../../theme.js";
 

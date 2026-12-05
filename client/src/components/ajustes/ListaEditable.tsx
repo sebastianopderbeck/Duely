@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import type { KindLista } from "../../api/hooks.js";
 import { PREGUNTA_AGREGAR } from "../../domain/listas.js";
 import { useCampoDeNombre } from "../../hooks/useCampoDeNombre.js";

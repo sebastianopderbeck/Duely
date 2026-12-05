@@ -1,5 +1,5 @@
 import { Schema, model, type HydratedDocument, type InferSchemaType, type Types } from "mongoose";
-import { FRECUENCIAS, MONEDAS, type DeudaDTO, type GastoDTO, type ItemListaDTO, type VencimientoDTO } from "@vencimientos/shared";
+import { FRECUENCIAS, MONEDAS, type DeudaDTO, type GastoDTO, type ItemListaDTO, type VencimientoDTO } from "@duely/shared";
 
 const itemListaSchema = new Schema(
   {

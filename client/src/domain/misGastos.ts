@@ -1,4 +1,4 @@
-import { ETIQUETAS_FRECUENCIA, mesesEntre, type GastoDTO, type GastoUpdateInput, type ItemListaDTO, type Mes } from "@vencimientos/shared";
+import { ETIQUETAS_FRECUENCIA, mesesEntre, type GastoDTO, type GastoUpdateInput, type ItemListaDTO, type Mes } from "@duely/shared";
 
 export const AGREGAR_GASTO = "Agregar un gasto";
 export const PARAMETRO_NUEVO = "nuevo";

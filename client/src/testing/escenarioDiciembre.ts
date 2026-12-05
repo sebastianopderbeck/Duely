@@ -1,4 +1,4 @@
-import type { GastoDTO, MeDTO, VencimientoDTO } from "@vencimientos/shared";
+import type { GastoDTO, MeDTO, VencimientoDTO } from "@duely/shared";
 import { MEDIOS, MEDIO_VISA, TIPOS, TIPO_SEGUROS, TIPO_SUSCRIPCIONES, anotado, gasto } from "./fixtures.js";
 import { respond, rutasDeDatos, type DatosDePrueba, type Handler } from "./stubApi.js";
 

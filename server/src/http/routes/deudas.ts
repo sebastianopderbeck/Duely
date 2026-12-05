@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { isValidObjectId } from "mongoose";
-import { deudaCreateSchema, deudaUpdateSchema, pagoInputSchema, type Moneda, type PagoInput } from "@vencimientos/shared";
+import { deudaCreateSchema, deudaUpdateSchema, pagoInputSchema, type Moneda, type PagoInput } from "@duely/shared";
 import { DeudaModel, toDeudaDTO } from "../../db/models.js";
 import { HttpError, asyncHandler } from "../errors.js";
 

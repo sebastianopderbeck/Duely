@@ -1,6 +1,6 @@
 import {
   formatFecha, formatMonto, nombreMes, type GastoDTO, type IsoDate, type ItemListaDTO, type Mes, type VencimientoVista,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 import { mesLegible } from "./textos.js";
 
 const nombreDe = (items: ItemListaDTO[], id: string): string | null => items.find((item) => item.id === id)?.nombre ?? null;

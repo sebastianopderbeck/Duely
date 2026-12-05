@@ -1,4 +1,4 @@
-import { formatMonto, formatTotales, type IsoDate, type TotalMes, type VencimientoVista } from "@vencimientos/shared";
+import { formatMonto, formatTotales, type IsoDate, type TotalMes, type VencimientoVista } from "@duely/shared";
 import { aspectoDe, type Aspecto } from "./aspecto.js";
 import { textoFecha, textoMonto } from "./fila.js";
 import { mesLegible } from "./textos.js";

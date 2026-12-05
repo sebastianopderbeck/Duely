@@ -1,6 +1,6 @@
 import { useId, type FormEvent } from "react";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from "@mui/material";
-import { prefijoMoneda, type DeudaDTO } from "@vencimientos/shared";
+import { prefijoMoneda, type DeudaDTO } from "@duely/shared";
 import { PREGUNTA_MONEDA, PREGUNTA_PERSONA, PREGUNTA_TOTAL, textoMonedaFija, tituloDeudaForm } from "../../domain/deudas.js";
 import { OPCIONES_MONEDA } from "../../domain/opcionesGasto.js";
 import { useDeudaForm } from "../../hooks/useDeudaForm.js";

@@ -1,6 +1,6 @@
 import { Router, type CookieOptions } from "express";
 import { createHash, randomBytes } from "node:crypto";
-import type { MeDTO } from "@vencimientos/shared";
+import type { MeDTO } from "@duely/shared";
 import { asyncHandler } from "../http/errors.js";
 import { callbackUrl, isSecureOrigin, normalizeEmail, type AppConfig } from "../config.js";
 import { sembrarListasIniciales } from "../listas/sembrarListas.js";

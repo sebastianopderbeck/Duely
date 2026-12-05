@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import { AuthGate } from "../components/auth/AuthGate.js";
 import { DATOS, rutasDelEscenario } from "../testing/escenarioDiciembre.js";
 import { TIPO_CASA, TIPO_SEGUROS } from "../testing/fixtures.js";

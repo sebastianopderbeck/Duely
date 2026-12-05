@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { GastoDTO, ItemListaDTO, Mes } from "@vencimientos/shared";
+import type { GastoDTO, ItemListaDTO, Mes } from "@duely/shared";
 import { useBorrarGasto, useCrearGasto, useEditarGasto } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { aGastoInput, validarGasto, valoresIniciales, type GastoFormValues } from "../domain/gastoForm.js";

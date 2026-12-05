@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Button, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import { Link as RouterLink } from "react-router-dom";
-import { resumirDeuda, type DeudaDTO } from "@vencimientos/shared";
+import { resumirDeuda, type DeudaDTO } from "@duely/shared";
 import { ANOTAR_PAGO, VER_PAGOS, rutaDeuda } from "../../domain/deudas.js";
 import { PALETA } from "../../theme.js";
 import { entraYSale } from "../motion/variants.js";

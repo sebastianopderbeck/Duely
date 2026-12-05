@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TotalMes } from "@vencimientos/shared";
+import type { TotalMes } from "@duely/shared";
 import { gasto, vista } from "../testing/fixtures.js";
 import { contenidoCelda, etiquetaCelda, textoTotalMes } from "./celdaPlanilla.js";
 

@@ -2,7 +2,7 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "baseUrl": ".",
-    "paths": { "@vencimientos/shared": ["shared/src/index.ts"] },
+    "paths": { "@duely/shared": ["shared/src/index.ts"] },
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",

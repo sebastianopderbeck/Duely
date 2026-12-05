@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { JUAN, pago } from "../testing/deudas.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";
 import { llamadas, respond, stubApi, type Handler } from "../testing/stubApi.js";

@@ -1,7 +1,7 @@
 import {
   estaEnCero, faltaEnTotal, formatFecha, formatMonto, formatTotales, nombreMesCapitalizado, resumirDeuda, valorDelPago,
   type DeudaDTO, type IsoDate, type Mes, type Moneda, type PagoDTO,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 
 export interface TextoPago {
   fecha: string;

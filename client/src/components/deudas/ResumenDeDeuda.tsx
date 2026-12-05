@@ -1,5 +1,5 @@
 import { Stack, Typography } from "@mui/material";
-import { resumirDeuda, type DeudaDTO } from "@vencimientos/shared";
+import { resumirDeuda, type DeudaDTO } from "@duely/shared";
 import { etiquetaBarra, textoFalta, textoPagado, textoTotal } from "../../domain/deudas.js";
 import { BarraDePago } from "./BarraDePago.js";
 

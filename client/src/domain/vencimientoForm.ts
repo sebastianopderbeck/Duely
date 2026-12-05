@@ -1,4 +1,4 @@
-import { isoDateSchema, type IsoDate, type VencimientoDTO, type VencimientoInput, type VencimientoVista } from "@vencimientos/shared";
+import { isoDateSchema, type IsoDate, type VencimientoDTO, type VencimientoInput, type VencimientoVista } from "@duely/shared";
 import { montoATexto, parseMonto } from "./montoInput.js";
 
 export interface VencimientoFormValues {

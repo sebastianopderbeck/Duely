@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import { validarNombreDeLista } from "../domain/listas.js";
 
 export interface CampoDeNombreArgs {

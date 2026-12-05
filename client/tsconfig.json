@@ -7,7 +7,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],
     "baseUrl": ".",
-    "paths": { "@vencimientos/shared": ["../shared/src/index.ts"] }
+    "paths": { "@duely/shared": ["../shared/src/index.ts"] }
   },
   "include": ["src"]
 }

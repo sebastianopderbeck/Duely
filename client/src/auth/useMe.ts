@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type UseMutationResult, type UseQueryResult } from "@tanstack/react-query";
-import { meDtoSchema, type MeDTO } from "@vencimientos/shared";
+import { meDtoSchema, type MeDTO } from "@duely/shared";
 import { apiFetch, UnauthorizedError } from "../api/client.js";
 
 export const ME_QUERY_KEY = ["me"] as const;

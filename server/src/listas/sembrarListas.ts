@@ -1,4 +1,4 @@
-import { MEDIOS_INICIALES, TIPOS_INICIALES } from "@vencimientos/shared";
+import { MEDIOS_INICIALES, TIPOS_INICIALES } from "@duely/shared";
 import { GastoModel, MedioModel, TipoModel } from "../db/models.js";
 
 const enOrden = (nombres: string[]) => nombres.map((nombre, orden) => ({ nombre, orden }));

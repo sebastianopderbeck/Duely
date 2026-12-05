@@ -1,4 +1,4 @@
-import { formatMonto, valorDelPago, type IsoDate, type Moneda, type PagoDTO, type PagoInput } from "@vencimientos/shared";
+import { formatMonto, valorDelPago, type IsoDate, type Moneda, type PagoDTO, type PagoInput } from "@duely/shared";
 import { montoATexto, parseMonto } from "./montoInput.js";
 
 export interface PagoFormValues {

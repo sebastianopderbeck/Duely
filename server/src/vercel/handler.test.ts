@@ -5,7 +5,7 @@ import { withLocalServers } from "../testing/localServer.js";
 import { createHandler } from "./handler.js";
 
 const serve = withLocalServers();
-const ENV = { MONGODB_URI: "mongodb://sintetico/vencimientos" };
+const ENV = { MONGODB_URI: "mongodb://sintetico/duely" };
 
 const pingApp = () => {
   const app = express();

@@ -1,5 +1,5 @@
 {
-  "name": "vencimientos",
+  "name": "duely",
   "private": true,
   "type": "module",
   "workspaces": ["shared", "server", "client"],
@@ -10,9 +10,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "dev:server": "tsx watch --conditions=source --env-file=.env server/src/index.ts",
-    "dev:client": "bun run --filter '@vencimientos/client' dev",
+    "dev:client": "bun run --filter '@duely/client' dev",
     "dev": "concurrently -n server,client -c blue,green \"bun run dev:server\" \"bun run dev:client\"",
-    "build": "bun run --filter '@vencimientos/shared' build && bun run --filter '@vencimientos/client' build"
+    "build": "bun run --filter '@duely/shared' build && bun run --filter '@duely/client' build"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

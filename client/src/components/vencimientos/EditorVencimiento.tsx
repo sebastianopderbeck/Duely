@@ -2,7 +2,7 @@ import { useId, type FormEvent } from "react";
 import {
   Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, InputAdornment, Stack, TextField, Typography,
 } from "@mui/material";
-import { claveVencimiento, hoyEnArgentina, prefijoMoneda, type VencimientoVista } from "@vencimientos/shared";
+import { claveVencimiento, hoyEnArgentina, prefijoMoneda, type VencimientoVista } from "@duely/shared";
 import { tituloEditor } from "../../domain/fila.js";
 import { SelectorDeFecha } from "../fecha/SelectorDeFecha.js";
 import { AVISO_NO_SE_PAGA, AVISO_SUGERIDO } from "../../domain/textos.js";

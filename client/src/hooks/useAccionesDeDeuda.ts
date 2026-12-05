@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import type { DeudaDTO, IsoDate, PagoDTO } from "@vencimientos/shared";
+import type { DeudaDTO, IsoDate, PagoDTO } from "@duely/shared";
 import { useAnotarPago, useBorrarDeuda, useBorrarPago, useRestaurarDeuda } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { RUTA_DEUDAS, mensajeDeudaBorrada, mensajePagoBorrado } from "../domain/deudas.js";

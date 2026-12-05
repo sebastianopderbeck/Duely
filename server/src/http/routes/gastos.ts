@@ -2,7 +2,7 @@ import { Router } from "express";
 import { isValidObjectId } from "mongoose";
 import {
   gastoCreateSchema, gastoUpdateSchema, hoyEnArgentina, mesDe, mesesEntre,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 import { GastoModel, MedioModel, TipoModel, toGastoDTO } from "../../db/models.js";
 import { HttpError, asyncHandler } from "../errors.js";
 

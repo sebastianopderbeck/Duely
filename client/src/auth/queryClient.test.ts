@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { MutationObserver } from "@tanstack/react-query";
-import type { MeDTO } from "@vencimientos/shared";
+import type { MeDTO } from "@duely/shared";
 import { UnauthorizedError } from "../api/client.js";
 import { createAppQueryClient } from "./queryClient.js";
 import { ME_QUERY_KEY } from "./useMe.js";

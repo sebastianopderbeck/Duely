@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { hoyEnArgentina, type VencimientoInput, type VencimientoVista } from "@vencimientos/shared";
+import { hoyEnArgentina, type VencimientoInput, type VencimientoVista } from "@duely/shared";
 import { useGuardarVencimiento } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { ERROR_GUARDAR, GUARDADO, mensajeDespintado, mensajePagado } from "../domain/textos.js";

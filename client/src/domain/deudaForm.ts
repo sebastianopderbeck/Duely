@@ -1,4 +1,4 @@
-import type { DeudaCreateInput, DeudaDTO, Moneda } from "@vencimientos/shared";
+import type { DeudaCreateInput, DeudaDTO, Moneda } from "@duely/shared";
 import { montoATexto, parseMonto } from "./montoInput.js";
 
 export interface DeudaFormValues {

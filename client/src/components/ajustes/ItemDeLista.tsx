@@ -2,7 +2,7 @@ import { Button, Stack, Typography } from "@mui/material";
 import ArrowDownwardRoundedIcon from "@mui/icons-material/ArrowDownwardRounded";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import { motion } from "framer-motion";
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import { useCampoDeNombre } from "../../hooks/useCampoDeNombre.js";
 import { useEnfocarAlMontar } from "../../hooks/useEnfocarAlMontar.js";
 import type { AccionesDeLista } from "../../hooks/useListaEditable.js";

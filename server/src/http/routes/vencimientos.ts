@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { isValidObjectId } from "mongoose";
-import { mesSchema, vencimientoInputSchema, venceEn, type VencimientoInput } from "@vencimientos/shared";
+import { mesSchema, vencimientoInputSchema, venceEn, type VencimientoInput } from "@duely/shared";
 import { GastoModel, VencimientoModel, toGastoDTO, toVencimientoDTO } from "../../db/models.js";
 import { HttpError, asyncHandler } from "../errors.js";
 

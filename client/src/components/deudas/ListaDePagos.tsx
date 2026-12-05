@@ -1,5 +1,5 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
-import { pagosPorMes, type DeudaDTO, type Moneda, type PagoDTO } from "@vencimientos/shared";
+import { pagosPorMes, type DeudaDTO, type Moneda, type PagoDTO } from "@duely/shared";
 import { SIN_PAGOS, etiquetaPago, textoPago, tituloMesDePagos } from "../../domain/deudas.js";
 import { PALETA } from "../../theme.js";
 import { ESTILO_LISTA } from "../gastos/GrupoDeGastos.js";

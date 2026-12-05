@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DeudaDTO, PagoDTO } from "@vencimientos/shared";
+import type { DeudaDTO, PagoDTO } from "@duely/shared";
 import {
   RUTA_DEUDAS, SIN_DEUDAS, encabezadoDeDeudas, etiquetaBarra, etiquetaPago, mensajeDeudaAgregada, preguntaPesos, textoMonedaFija, mensajeDeudaBorrada, mensajePagoAnotado, mensajePagoBorrado, rutaDeuda, textoFalta, textoPagado, textoPago,
   textoTeDeben, textoTotal, tituloDeudaForm, tituloMesDePagos, tituloPagoForm, tituloSaldadas,

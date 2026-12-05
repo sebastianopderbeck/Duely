@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import type { Mes } from "@vencimientos/shared";
+import type { Mes } from "@duely/shared";
 
 export const useScrollAlMes = (mes: Mes | null) => {
   const contenedorRef = useRef<HTMLDivElement>(null);

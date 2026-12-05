@@ -1,4 +1,4 @@
-import { pagoNuevo, type DeudaDTO, type IsoDate, type PagoDTO } from "@vencimientos/shared";
+import { pagoNuevo, type DeudaDTO, type IsoDate, type PagoDTO } from "@duely/shared";
 import { useAnotarPago, useBorrarPago, useCambiarPago } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { mensajePagoAnotado } from "../domain/deudas.js";

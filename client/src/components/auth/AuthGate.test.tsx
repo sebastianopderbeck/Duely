@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { onlineManager } from "@tanstack/react-query";
-import type { MeDTO } from "@vencimientos/shared";
+import type { MeDTO } from "@duely/shared";
 import { renderWithProviders } from "../../testing/renderWithProviders.js";
 import { AuthGate } from "./AuthGate.js";
 

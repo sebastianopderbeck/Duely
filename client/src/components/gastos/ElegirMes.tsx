@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { FormHelperText, Stack, TextField, Typography } from "@mui/material";
-import type { Mes } from "@vencimientos/shared";
+import type { Mes } from "@duely/shared";
 import { MESES_PARA_ELEGIR, armarMes, partesDelMes } from "../../domain/opcionesGasto.js";
 import { ESTILO_AYUDA, ESTILO_PREGUNTA } from "./estilos.js";
 

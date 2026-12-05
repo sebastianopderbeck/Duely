@@ -1,4 +1,4 @@
-import type { DeudaDTO, PagoDTO } from "@vencimientos/shared";
+import type { DeudaDTO, PagoDTO } from "@duely/shared";
 
 export const pago = (id: string, fecha: string, pesos: number, cambio: number | null = null): PagoDTO => ({ id, fecha, pesos, cambio });
 

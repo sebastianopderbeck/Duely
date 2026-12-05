@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mesesDelAnio } from "@vencimientos/shared";
+import { mesesDelAnio } from "@duely/shared";
 import {
   COLUMNA_GASTO, TOTAL_DEL_MES, anioDe, mesParaVer, sinVencimientosEn, textoAnioAnterior, textoAnioSiguiente, tituloPlanilla, totalDe,
 } from "./planilla.js";

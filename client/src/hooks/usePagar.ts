@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { claveVencimiento, hoyEnArgentina, type VencimientoInput, type VencimientoVista } from "@vencimientos/shared";
+import { claveVencimiento, hoyEnArgentina, type VencimientoInput, type VencimientoVista } from "@duely/shared";
 import { useGuardarVencimiento } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { inputDeAnotado, inputDespintado, inputPagado } from "../domain/vencimientoForm.js";

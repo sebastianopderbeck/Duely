@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Box, Typography } from "@mui/material";
 import { AnimatePresence, LayoutGroup } from "framer-motion";
-import { SIN_FILTROS, type Filtros, type VencimientoVista } from "@vencimientos/shared";
+import { SIN_FILTROS, type Filtros, type VencimientoVista } from "@duely/shared";
 import { useMe } from "../auth/useMe.js";
 import { EditorVencimiento } from "../components/vencimientos/EditorVencimiento.js";
 import { Encabezado } from "../components/vencimientos/Encabezado.js";

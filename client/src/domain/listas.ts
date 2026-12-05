@@ -1,4 +1,4 @@
-import type { ItemListaDTO } from "@vencimientos/shared";
+import type { ItemListaDTO } from "@duely/shared";
 import { ERROR_GUARDAR } from "./textos.js";
 
 export const TITULO_TIPOS = "Tipos de gasto";

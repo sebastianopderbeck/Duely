@@ -1,4 +1,4 @@
-# Vencimientos
+# Duely
 
 App para anotar los gastos recurrentes (servicios, seguros, suscripciones, cuotas), ver qué vence y cuánto falta
 pagar en el mes, y pintar lo pagado. Diseño: `docs/superpowers/specs/2026-12-05-vencimientos-design.md`.
@@ -39,7 +39,7 @@ Crear el repo y subir el código.
 1. Proyecto propio (separado del de Ledgerly) y un cluster gratuito M0 en AWS São Paulo (`sa-east-1`).
 2. Un usuario de base con permiso de lectura y escritura.
 3. Acceso de red: `0.0.0.0/0`, porque Vercel no tiene IPs fijas.
-4. Copiar la connection string y agregarle el nombre de la base: `.../vencimientos?retryWrites=true&w=majority`.
+4. Copiar la connection string y agregarle el nombre de la base: `.../duely?retryWrites=true&w=majority`.
 
 ### Vercel
 

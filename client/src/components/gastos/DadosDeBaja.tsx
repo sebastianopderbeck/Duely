@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { Box, Button, ButtonBase, Collapse, Typography } from "@mui/material";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import { AnimatePresence } from "framer-motion";
-import type { GastoDTO, ItemListaDTO } from "@vencimientos/shared";
+import type { GastoDTO, ItemListaDTO } from "@duely/shared";
 import { descripcionEnLista, tituloDadosDeBaja } from "../../domain/misGastos.js";
 import { GastoItem } from "./GastoItem.js";
 import { ESTILO_LISTA } from "./GrupoDeGastos.js";

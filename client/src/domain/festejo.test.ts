@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GrupoLoQueViene, VencimientoVista } from "@vencimientos/shared";
+import type { GrupoLoQueViene, VencimientoVista } from "@duely/shared";
 import { gasto, vista } from "../testing/fixtures.js";
 import { conFestejados } from "./festejo.js";
 

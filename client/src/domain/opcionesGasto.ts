@@ -1,4 +1,4 @@
-import { ETIQUETAS_FRECUENCIA, FRECUENCIAS, mesesDelAnio, nombreMesCapitalizado, type Frecuencia, type Mes, type Moneda } from "@vencimientos/shared";
+import { ETIQUETAS_FRECUENCIA, FRECUENCIAS, mesesDelAnio, nombreMesCapitalizado, type Frecuencia, type Mes, type Moneda } from "@duely/shared";
 
 export interface Opcion<T extends string = string> {
   id: T;

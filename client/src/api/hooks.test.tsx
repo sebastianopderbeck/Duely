@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { QueryClient } from "@tanstack/react-query";
-import type { VencimientoDTO } from "@vencimientos/shared";
+import type { VencimientoDTO } from "@duely/shared";
 import { createAppQueryClient } from "../auth/queryClient.js";
 import { anotado, gasto } from "../testing/fixtures.js";
 import { crearWrapper } from "../testing/renderWithProviders.js";

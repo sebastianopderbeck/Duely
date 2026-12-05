@@ -1,4 +1,4 @@
-import { mesSchema, mesesEntre, type Frecuencia, type GastoCreateInput, type GastoDTO, type ItemListaDTO, type Mes, type Moneda } from "@vencimientos/shared";
+import { mesSchema, mesesEntre, type Frecuencia, type GastoCreateInput, type GastoDTO, type ItemListaDTO, type Mes, type Moneda } from "@duely/shared";
 
 export interface GastoFormValues {
   nombre: string;

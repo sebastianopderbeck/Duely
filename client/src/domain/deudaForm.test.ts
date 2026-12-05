@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { aDeudaInput, validarDeuda, valoresDeDeuda } from "./deudaForm.js";
 
 const JUAN: DeudaDTO = { id: "d-juan", persona: "Juan", moneda: "USD", total: 10000, pagos: [] };

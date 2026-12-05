@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { isValidObjectId } from "mongoose";
-import { itemListaInputSchema, ordenInputSchema } from "@vencimientos/shared";
+import { itemListaInputSchema, ordenInputSchema } from "@duely/shared";
 import { GastoModel, MedioModel, TipoModel, toItemListaDTO } from "../../db/models.js";
 import { HttpError, asyncHandler } from "../errors.js";
 

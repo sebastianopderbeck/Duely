@@ -1,6 +1,6 @@
 import { useId, type FormEvent } from "react";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from "@mui/material";
-import { prefijoMoneda, ultimoCambio, type DeudaDTO, type IsoDate, type PagoDTO } from "@vencimientos/shared";
+import { prefijoMoneda, ultimoCambio, type DeudaDTO, type IsoDate, type PagoDTO } from "@duely/shared";
 import { PREGUNTA_CAMBIO, PREGUNTA_FECHA_DE_PAGO, preguntaPesos, tituloPagoForm } from "../../domain/deudas.js";
 import { textoEquivalente, textoUltimoCambio } from "../../domain/pagoForm.js";
 import { useEnfocarAlMontar } from "../../hooks/useEnfocarAlMontar.js";

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Alert, Button, Stack, Typography } from "@mui/material";
-import { SIN_FILTROS, type Filtros, type VencimientoVista } from "@vencimientos/shared";
+import { SIN_FILTROS, type Filtros, type VencimientoVista } from "@duely/shared";
 import { PlanillaTabla } from "../components/planilla/PlanillaTabla.js";
 import { EditorVencimiento } from "../components/vencimientos/EditorVencimiento.js";
 import { FiltrosBar } from "../components/vencimientos/FiltrosBar.js";

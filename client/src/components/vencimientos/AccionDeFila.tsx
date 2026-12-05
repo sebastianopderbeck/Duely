@@ -1,7 +1,7 @@
 import { Button, Stack, Typography } from "@mui/material";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import { motion } from "framer-motion";
-import type { VencimientoVista } from "@vencimientos/shared";
+import type { VencimientoVista } from "@duely/shared";
 import { preguntaPagaste } from "../../domain/fila.js";
 
 interface AccionDeFilaProps {

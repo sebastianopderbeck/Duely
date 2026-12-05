@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Alert, Box, Button, Stack, Typography } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { AnimatePresence, LayoutGroup } from "framer-motion";
-import { hoyEnArgentina, separarDeudas, type DeudaDTO } from "@vencimientos/shared";
+import { hoyEnArgentina, separarDeudas, type DeudaDTO } from "@duely/shared";
 import { useDeudas } from "../api/hooks.js";
 import { DeudaCard } from "../components/deudas/DeudaCard.js";
 import { DeudaFormDialog, type FormularioDeuda } from "../components/deudas/DeudaFormDialog.js";

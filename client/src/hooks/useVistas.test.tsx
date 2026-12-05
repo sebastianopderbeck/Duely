@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
-import { SIN_FILTROS, type Filtros, type GrupoLoQueViene } from "@vencimientos/shared";
+import { SIN_FILTROS, type Filtros, type GrupoLoQueViene } from "@duely/shared";
 import { MEDIOS, MEDIO_VISA, TIPOS, TIPO_SEGUROS, anotado, gasto } from "../testing/fixtures.js";
 import { crearWrapper } from "../testing/renderWithProviders.js";
 import { rutasDeDatos, stubApi } from "../testing/stubApi.js";

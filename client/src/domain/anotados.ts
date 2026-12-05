@@ -1,4 +1,4 @@
-import type { Mes, VencimientoDTO, VencimientoInput } from "@vencimientos/shared";
+import type { Mes, VencimientoDTO, VencimientoInput } from "@duely/shared";
 
 const esDe = (gastoId: string, mes: Mes) => (anotado: VencimientoDTO): boolean =>
   anotado.gastoId === gastoId && anotado.mes === mes;

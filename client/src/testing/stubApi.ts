@@ -1,5 +1,5 @@
 import { vi, type Mock } from "vitest";
-import type { GastoDTO, ItemListaDTO, VencimientoDTO } from "@vencimientos/shared";
+import type { GastoDTO, ItemListaDTO, VencimientoDTO } from "@duely/shared";
 
 export type Respuesta = Response | Promise<Response>;
 export type Handler = (body: unknown) => Respuesta;

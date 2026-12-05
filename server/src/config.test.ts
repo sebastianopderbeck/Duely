@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { callbackUrl, isSecureOrigin, readConfig } from "./config.js";
 
 const ENV = {
-  MONGODB_URI: "mongodb://localhost:27019/vencimientos",
+  MONGODB_URI: "mongodb://localhost:27019/duely",
   GOOGLE_CLIENT_ID: "client-id-sintetico",
   GOOGLE_CLIENT_SECRET: "client-secret-sintetico",
   SESSION_SECRET: "a".repeat(32),
@@ -39,8 +39,8 @@ describe("readConfig", () => {
   });
 
   it("arma la URL de vuelta de Google y sabe si el origen es seguro", () => {
-    const config = readConfig({ ...ENV, PUBLIC_URL: "https://vencimientos.vercel.app" });
-    expect(callbackUrl(config)).toBe("https://vencimientos.vercel.app/api/auth/google/callback");
+    const config = readConfig({ ...ENV, PUBLIC_URL: "https://duely.vercel.app" });
+    expect(callbackUrl(config)).toBe("https://duely.vercel.app/api/auth/google/callback");
     expect(isSecureOrigin(config)).toBe(true);
     expect(isSecureOrigin(readConfig(ENV))).toBe(false);
   });

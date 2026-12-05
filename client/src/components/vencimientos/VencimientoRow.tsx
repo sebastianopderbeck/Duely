@@ -1,7 +1,7 @@
 import { useId, useState, type MouseEvent } from "react";
 import { Box, ButtonBase, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import type { IsoDate, ItemListaDTO, VencimientoVista } from "@vencimientos/shared";
+import type { IsoDate, ItemListaDTO, VencimientoVista } from "@duely/shared";
 import { aspectoDe } from "../../domain/aspecto.js";
 import { descripcionGasto, textoFecha, textoMonto } from "../../domain/fila.js";
 import { AVISO_SUGERIDO, etiquetaOtroMes } from "../../domain/textos.js";

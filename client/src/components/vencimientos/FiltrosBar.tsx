@@ -1,6 +1,6 @@
 import { Alert, Button, Chip, Stack, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import { SIN_FILTROS, describirFiltros, type Filtros, type ItemListaDTO } from "@vencimientos/shared";
+import { SIN_FILTROS, describirFiltros, type Filtros, type ItemListaDTO } from "@duely/shared";
 
 interface FilaDeChipsProps {
   titulo: string;

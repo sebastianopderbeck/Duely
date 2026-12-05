@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/
 import type {
   DeudaCreateInput, DeudaDTO, DeudaUpdateInput, GastoCreateInput, GastoDTO, GastoUpdateInput, ItemListaDTO, Mes, PagoInput, VencimientoDTO,
   VencimientoInput,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 import { anotadoOptimista, buscarAnotado, reemplazarAnotado } from "../domain/anotados.js";
 import { apiFetch } from "./client.js";
 

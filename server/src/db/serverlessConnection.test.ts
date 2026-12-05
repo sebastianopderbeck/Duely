@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createConnector } from "./serverlessConnection.js";
 
-const URL = "mongodb://sintetico/vencimientos";
+const URL = "mongodb://sintetico/duely";
 
 describe("createConnector", () => {
   it("conecta una sola vez aunque lo llamen varias veces", async () => {

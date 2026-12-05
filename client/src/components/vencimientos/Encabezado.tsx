@@ -1,6 +1,6 @@
 import { Stack, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import type { ResumenDelMes } from "@vencimientos/shared";
+import type { ResumenDelMes } from "@duely/shared";
 import { saludo, textoQuedan, textoVencidoAnterior } from "../../domain/textos.js";
 import { CountUp } from "../motion/CountUp.js";
 

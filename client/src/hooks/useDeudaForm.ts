@@ -1,4 +1,4 @@
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { useBorrarDeuda, useCrearDeuda, useEditarDeuda } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { aDeudaInput, validarDeuda, valoresDeDeuda, type DeudaFormValues, type ErroresDeDeuda } from "../domain/deudaForm.js";

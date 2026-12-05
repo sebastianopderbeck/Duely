@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { hoyEnArgentina, mesDe, separarGastos, type GastoDTO, type ItemListaDTO, type GrupoDeGastos, type Mes } from "@vencimientos/shared";
+import { hoyEnArgentina, mesDe, separarGastos, type GastoDTO, type ItemListaDTO, type GrupoDeGastos, type Mes } from "@duely/shared";
 import { useGastos, useMedios, useTipos } from "../api/hooks.js";
 
 export interface MisGastos {

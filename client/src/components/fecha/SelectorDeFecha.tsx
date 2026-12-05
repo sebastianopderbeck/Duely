@@ -6,7 +6,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar, type DateCalendarProps } from "@mui/x-date-pickers/DateCalendar";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { esES } from "@mui/x-date-pickers/locales";
-import type { IsoDate } from "@vencimientos/shared";
+import type { IsoDate } from "@duely/shared";
 import { ELEGI_EL_DIA, aIsoDate, deIsoDate, textoDelSelector } from "../../domain/fechaInput.js";
 import { PALETA } from "../../theme.js";
 

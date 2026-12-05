@@ -2,7 +2,7 @@ import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { VencimientoVista } from "@vencimientos/shared";
+import type { VencimientoVista } from "@duely/shared";
 import { AVISO_SUGERIDO } from "../../domain/textos.js";
 import { anotado, gasto, vista } from "../../testing/fixtures.js";
 import { AHORA, METROGAS, METROGAS_DICIEMBRE, NETFLIX, NETFLIX_DICIEMBRE, SEGURO } from "../../testing/escenarioDiciembre.js";

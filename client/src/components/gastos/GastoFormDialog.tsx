@@ -1,6 +1,6 @@
 import { useId, type FormEvent } from "react";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from "@mui/material";
-import type { GastoDTO, ItemListaDTO, Mes } from "@vencimientos/shared";
+import type { GastoDTO, ItemListaDTO, Mes } from "@duely/shared";
 import { tituloFormulario } from "../../domain/misGastos.js";
 import { OPCIONES_FRECUENCIA, OPCIONES_MONEDA, OPCIONES_TERMINA, aniosParaElegir } from "../../domain/opcionesGasto.js";
 import { useEnfocarAlMontar } from "../../hooks/useEnfocarAlMontar.js";

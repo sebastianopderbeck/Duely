@@ -9,5 +9,5 @@ const port = Number(process.env.PORT ?? DEFAULT_PORT);
 
 await connectMongo(config.mongoUrl);
 createApp(config).listen(port, () => {
-  console.log(`Vencimientos API en http://localhost:${port}`);
+  console.log(`Duely API en http://localhost:${port}`);
 });

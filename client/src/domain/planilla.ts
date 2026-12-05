@@ -1,4 +1,4 @@
-import { mesDe, type IsoDate, type Mes } from "@vencimientos/shared";
+import { mesDe, type IsoDate, type Mes } from "@duely/shared";
 
 export const COLUMNA_GASTO = "Gasto";
 export const TOTAL_DEL_MES = "Total del mes";

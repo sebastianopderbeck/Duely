@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { Box, Button, ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
-import { claveVencimiento, type IsoDate, type ResumenDelMes, type VencimientoVista } from "@vencimientos/shared";
+import { claveVencimiento, type IsoDate, type ResumenDelMes, type VencimientoVista } from "@duely/shared";
 import { textoFecha, textoMonto, tituloPagados } from "../../domain/fila.js";
 import { textoPagados } from "../../domain/textos.js";
 import { PALETA } from "../../theme.js";

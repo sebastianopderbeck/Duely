@@ -1,5 +1,5 @@
 import dayjs, { type Dayjs } from "dayjs";
-import { diaDe, nombreMes, type IsoDate } from "@vencimientos/shared";
+import { diaDe, nombreMes, type IsoDate } from "@duely/shared";
 
 export const ELEGI_EL_DIA = "Elegí el día";
 

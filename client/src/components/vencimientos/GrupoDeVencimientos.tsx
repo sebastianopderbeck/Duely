@@ -3,7 +3,7 @@ import { Box, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   TITULOS_GRUPO, claveVencimiento, type GrupoLoQueViene, type IsoDate, type ItemListaDTO, type VencimientoVista,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 import { VencimientoRow } from "./VencimientoRow.js";
 
 interface GrupoDeVencimientosProps {

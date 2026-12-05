@@ -115,7 +115,7 @@ describe("GET /api/auth/google/callback", () => {
   });
 
   it("con PUBLIC_URL https la cookie de sesión lleva Secure", async () => {
-    const config = { ...TEST_CONFIG, publicUrl: "https://vencimientos.vercel.app" };
+    const config = { ...TEST_CONFIG, publicUrl: "https://duely.vercel.app" };
     const { callback } = await login(buildApp(fakeGoogle(USUARIA), config));
     expect(cookieHeader(callback.headers, SESSION_COOKIE)).toContain("Secure");
   });

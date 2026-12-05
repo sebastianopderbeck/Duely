@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import type { GastoDTO } from "@vencimientos/shared";
+import type { GastoDTO } from "@duely/shared";
 import { PALETA } from "../../theme.js";
 import { entraYSale } from "../motion/variants.js";
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Box, Button, Stack, Typography } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import { Link as RouterLink, useParams } from "react-router-dom";
-import { deudaConId, hoyEnArgentina, type DeudaDTO } from "@vencimientos/shared";
+import { deudaConId, hoyEnArgentina, type DeudaDTO } from "@duely/shared";
 import { useDeudas } from "../api/hooks.js";
 import { DeudaFormDialog, type FormularioDeuda } from "../components/deudas/DeudaFormDialog.js";
 import { ListaDePagos } from "../components/deudas/ListaDePagos.js";

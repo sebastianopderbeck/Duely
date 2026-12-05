@@ -1,4 +1,4 @@
-import { TOTALES_EN_CERO, type ResumenDelMes } from "@vencimientos/shared";
+import { TOTALES_EN_CERO, type ResumenDelMes } from "@duely/shared";
 
 export * from "../../../shared/src/domain/fixtures.test-helpers.js";
 

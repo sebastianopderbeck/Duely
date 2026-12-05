@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { GastoDTO, Mes } from "@vencimientos/shared";
+import type { GastoDTO, Mes } from "@duely/shared";
 import { useBorrarGasto, useEditarGasto, useRestaurarGasto } from "../api/hooks.js";
 import { useUndoToast } from "../components/undo/useUndoToast.js";
 import { formaDeBaja, mensajeBorrado, mensajeDeBaja, mensajeVuelve } from "../domain/misGastos.js";

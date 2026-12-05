@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Types } from "mongoose";
 import request from "supertest";
-import type { DeudaDTO } from "@vencimientos/shared";
+import type { DeudaDTO } from "@duely/shared";
 import { withDb } from "../../testing/withDb.js";
 import { withAuthedApi } from "../../testing/auth.js";
 import { TEST_CONFIG } from "../../testing/config.js";

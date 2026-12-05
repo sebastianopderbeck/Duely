@@ -1,6 +1,6 @@
 import {
   ORDEN_DE_GRUPOS, claveVencimiento, grupoDe, porFechaYNombre, type GrupoLoQueViene, type IsoDate, type VencimientoVista,
-} from "@vencimientos/shared";
+} from "@duely/shared";
 
 const claveDe = ({ gasto, mes }: VencimientoVista): string => claveVencimiento(gasto.id, mes);
 

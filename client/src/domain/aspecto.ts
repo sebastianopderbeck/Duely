@@ -1,4 +1,4 @@
-import type { Estado, VencimientoVista } from "@vencimientos/shared";
+import type { Estado, VencimientoVista } from "@duely/shared";
 
 export const ASPECTOS = ["normal", "vencido", "sugerido", "faltaMonto", "pagado", "noSePaga", "todaviaNo"] as const;
 
