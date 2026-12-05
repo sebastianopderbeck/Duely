@@ -19,3 +19,5 @@ const estaEn = (pathname: string, path: string): boolean =>
 
 export const tabActiva = (pathname: string): string | false =>
   TABS.find(({ path }) => estaEn(pathname, path))?.path ?? false;
+
+export const LO_QUE_VIENE_PATH = "/lo-que-viene";
