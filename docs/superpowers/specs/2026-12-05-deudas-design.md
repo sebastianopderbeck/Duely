@@ -28,6 +28,7 @@ Pedido del usuario (2026-12-05): una pestaña nueva, «Deudas», para anotar la 
 - **Resumen de una deuda:** «Te debe», «Ya te pagó» (con %), «Falta», con una barra que se llena animada en vez de la torta. Si pagó de más: «Te pagó US$ X de más».
 - **Saldada:** cuando lo pagado llega al total, la deuda pasa a «Ya terminaron de pagarte» (cerrado al principio) y el aviso festeja: «¡Juan terminó de pagarte!».
 - **Centavos por el cambio (decidido por el usuario):** en una deuda en dólares, si falta o sobra menos de US$ 1, cuenta como pagada: no queda «Falta US$ 0,33» ni «Te pagó US$ 0,12 de más». En pesos no hay margen.
+- **Porcentaje:** nunca 100 % mientras falte algo, y al menos 1 % si ya pagó algo.
 - **Arriba de la lista:** «Te deben US$ X y $ Y en total» (lo que falta, por moneda).
 - **Pagos en la deuda:** agrupados por mes, del más nuevo al más viejo; cada uno con «Cambiar» y «Borrar».
 - **Datos:** colección `deudas` con los pagos adentro (cada uno con su id); borrar una deuda la marca como borrada y «Deshacer» la restaura, igual que los gastos.

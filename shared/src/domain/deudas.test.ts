@@ -36,6 +36,10 @@ describe("resumirDeuda", () => {
     expect(resumirDeuda(deuda({ total: 1001.5, pagos: [pago("p1", "2026-12-01", 1400000, 1400)] })).porcentaje).toBe(99);
   });
 
+  it("si ya pagó algo muestra al menos 1 %", () => {
+    expect(resumirDeuda(deuda({ pagos: [pago("p1", "2026-12-01", 14000, 1400)] })).porcentaje).toBe(1);
+  });
+
   it("en dólares, si falta menos de US$ 1 por el cambio, ya terminó de pagar", () => {
     expect(resumirDeuda(deuda({ total: 1000, pagos: [pago("p1", "2026-12-01", 1534000, 1534.5)] }))).toEqual({
       total: 1000, pagado: 999.67, falta: 0, deMas: 0, porcentaje: 100, saldada: true,

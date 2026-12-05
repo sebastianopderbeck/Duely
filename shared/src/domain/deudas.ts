@@ -25,6 +25,7 @@ export interface DeudasSeparadas {
 const CENTAVOS = 100;
 const PORCENTAJE_COMPLETO = 100;
 const PORCENTAJE_MAXIMO_SIN_SALDAR = 99;
+const PORCENTAJE_MINIMO_CON_PAGOS = 1;
 const DIFERENCIA_QUE_NO_CUENTA = new Map<Moneda, number>([["ARS", 0], ["USD", 1]]);
 
 export const redondearCentavos = (monto: number): number => Math.round(monto * CENTAVOS) / CENTAVOS;
@@ -36,7 +37,9 @@ export const valorDelPago = ({ pesos, cambio }: PagoDTO, moneda: Moneda): number
 
 const porcentajePagado = (pagado: number, total: number, saldada: boolean): number => {
   if (saldada) return PORCENTAJE_COMPLETO;
-  return Math.min(PORCENTAJE_MAXIMO_SIN_SALDAR, Math.round((pagado / total) * PORCENTAJE_COMPLETO));
+  if (pagado === 0) return 0;
+  const redondeado = Math.round((pagado / total) * PORCENTAJE_COMPLETO);
+  return Math.min(PORCENTAJE_MAXIMO_SIN_SALDAR, Math.max(PORCENTAJE_MINIMO_CON_PAGOS, redondeado));
 };
 
 export const resumirDeuda = ({ moneda, total, pagos }: DeudaDTO): ResumenDeuda => {
