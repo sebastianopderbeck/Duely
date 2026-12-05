@@ -13,3 +13,4 @@ export * from "./domain/loQueViene.js";
 export * from "./domain/planilla.js";
 export * from "./domain/gastos.js";
 export * from "./domain/deudas.js";
+export * from "./domain/resumen.js";
