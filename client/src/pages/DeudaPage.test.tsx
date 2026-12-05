@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import type { DeudaDTO } from "@duely/shared";
 import { JUAN, pago } from "../testing/deudas.js";
 import { renderWithProviders } from "../testing/renderWithProviders.js";
@@ -11,11 +11,21 @@ import { DeudaPage } from "./DeudaPage.js";
 const AHORA = new Date("2026-12-05T15:00:00Z");
 const PAGO_DE_DICIEMBRE = "Pago del 3 de dic.";
 
+const ListaDeDeudas = () => {
+  const navigate = useNavigate();
+  return (
+    <>
+      <p>Lista de deudas</p>
+      <button type="button" onClick={() => navigate(-1)}>Atrás</button>
+    </>
+  );
+};
+
 const renderDeuda = async (deudas: DeudaDTO[] = [JUAN], extra: [string, Handler][] = [], id = JUAN.id) => {
   const fetchMock = stubApi(new Map<string, Handler>([["GET /api/deudas", () => respond(deudas)], ...extra]));
   renderWithProviders(
     <Routes>
-      <Route path="/deudas" element={<p>Lista de deudas</p>} />
+      <Route path="/deudas" element={<ListaDeDeudas />} />
       <Route path="/deudas/:id" element={<DeudaPage />} />
     </Routes>,
     { route: `/deudas/${id}` },
@@ -133,6 +143,15 @@ describe("DeudaPage", () => {
     expect(aviso).toHaveTextContent("No se pudo deshacer. Revisá la conexión a internet y tocá «Deshacer» de nuevo.");
     await user.click(within(aviso).getByRole("button", { name: "Deshacer" }));
     await waitFor(() => expect(llamadas(fetchMock, "POST")).toHaveLength(2));
+  });
+
+  it("después de borrar la deuda, «Atrás» no vuelve a la deuda borrada", async () => {
+    await renderDeuda([JUAN], [["DELETE /api/deudas/d-juan", () => respond(null, 204)]]);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Borrar la deuda" }));
+    await user.click(await screen.findByRole("button", { name: "Atrás" }));
+    expect(screen.getByText("Lista de deudas")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1, name: "Juan" })).not.toBeInTheDocument();
   });
 
   it("si el pago ya no existe, el formulario lo dice en vez de culpar a internet", async () => {

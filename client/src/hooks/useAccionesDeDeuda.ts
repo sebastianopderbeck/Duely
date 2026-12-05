@@ -36,7 +36,7 @@ export const useAccionesDeDeuda = (hoy: IsoDate): AccionesDeDeuda => {
       borrarDeudaMutation
         .mutateAsync(deuda.id)
         .then(() => {
-          navigate(RUTA_DEUDAS);
+          navigate(RUTA_DEUDAS, { replace: true });
           avisar(mensajeDeudaBorrada(deuda.persona), deshacerCon(() => restaurar.mutateAsync(deuda.id)));
         })
         .catch(() => avisarError(ERROR_GUARDAR)),
