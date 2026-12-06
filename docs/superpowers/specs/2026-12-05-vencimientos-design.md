@@ -295,8 +295,8 @@ Igual que Ledgerly, salvo lo que no hace falta (PDFs, mails, OCR, crons):
 
 - Rutas exactas de la API y forma de los DTOs.
 - Estructura de componentes y hooks, dentro de las reglas de `~/.claude/CLAUDE.md`.
-- Paleta y tipografía, dentro de lo de «Amable para una persona mayor» (el boceto usa tonos cálidos con verde como color
-  principal).
+- Paleta y tipografía, dentro de lo de «Amable para una persona mayor» (el boceto usa tonos cálidos con verde como
+  color principal).
 - Qué pasa con vencimientos ya anotados si después se cambia la frecuencia o `desde` de un gasto (que no se pierda
   nada de lo anotado).
 - Plan de tests.
