@@ -256,3 +256,7 @@ The OAuth consent screen is External and in **Testing**: only the emails listed 
 - **To remove someone:** delete their email from `ALLOWED_EMAILS` and redeploy. They lose access even with an open session, because the API checks the allowlist on every request.
 
 If Google rejects an account before returning to Duely, it is missing from the test users. If Duely shows "Ese mail no tiene permiso para entrar." (this email is not allowed), it is missing from `ALLOWED_EMAILS`.
+
+## License
+
+Released under the [MIT License](LICENSE).
