@@ -2,6 +2,8 @@
 
 Track recurring expenses: what is due, how much is left to pay this month, and what is already paid.
 
+![Duely monthly view with sample data](docs/screenshot.png)
+
 ## Overview
 
 Duely replaces a spreadsheet of recurring expenses: utilities, insurance, subscriptions, installments and yearly charges. Each expense is entered once; every month you write down the due date and the amount, and mark it as paid when you pay it ("painting" the cell, as in the spreadsheet it replaces). It also keeps track of money other people owe you.
