@@ -1,5 +1,5 @@
-import type { ItemListaDTO } from "../dtos.js";
-import { estaPendiente, grupoDe, montosPorMoneda } from "./loQueViene.js";
+import type { GastoDTO, ItemListaDTO } from "../dtos.js";
+import { estaPendiente, grupoDe, montosPorMoneda, rangoLoQueViene } from "./loQueViene.js";
 import { mesDe, type IsoDate, type Mes } from "./mes.js";
 import type { Totales } from "./totales.js";
 import { porFechaYNombre, type VencimientoVista } from "./vencimientos.js";
@@ -64,8 +64,12 @@ export const repartirPorTipo = (delMes: VencimientoVista[], tipos: ItemListaDTO[
     .sort((a, b) => b.monto - a.monto || a.tipo.orden - b.tipo.orden);
 };
 
-export const resumirInicio = (vistas: VencimientoVista[], tipos: ItemListaDTO[], hoy: IsoDate): ResumenInicio => {
-  const mes = mesDe(hoy);
+export const rangoDelResumen = (gastos: GastoDTO[], hoy: IsoDate, mes: Mes): { desde: Mes; hasta: Mes } => {
+  const { desde, hasta } = rangoLoQueViene(gastos, hoy);
+  return { desde, hasta: mes > hasta ? mes : hasta };
+};
+
+export const resumirInicio = (vistas: VencimientoVista[], tipos: ItemListaDTO[], hoy: IsoDate, mes: Mes = mesDe(hoy)): ResumenInicio => {
   const delMes = vistas.filter((vista) => vista.mes === mes && !vista.noSePaga);
   const pendientes = delMes.filter(estaPendiente);
   const quedan = montosPorMoneda(pendientes);
