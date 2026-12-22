@@ -1,4 +1,4 @@
-import { diaDe, diasDelMes, fechaEnMes, mesDe, sumarDias, type IsoDate, type VencimientoVista } from "@duely/shared";
+import { diaDe, diasDelMes, fechaEnMes, mesDe, sumarDias, type IsoDate, type Mes, type VencimientoVista } from "@duely/shared";
 
 export const DIAS_DE_LA_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"] as const;
 
@@ -20,8 +20,7 @@ export interface SemanaDelCalendario {
 
 const lugarEnLaSemana = (fecha: IsoDate): number => (new Date(`${fecha}T00:00:00Z`).getUTCDay() + DIAS_POR_SEMANA - 1) % DIAS_POR_SEMANA;
 
-export const armarCalendario = (vistas: VencimientoVista[], hoy: IsoDate): SemanaDelCalendario[] => {
-  const mes = mesDe(hoy);
+export const armarCalendario = (vistas: VencimientoVista[], mes: Mes, hoy: IsoDate): SemanaDelCalendario[] => {
   const primerDia = fechaEnMes(mes, 1);
   const lugarDelPrimero = lugarEnLaSemana(primerDia);
   const primerLunes = sumarDias(primerDia, -lugarDelPrimero);
