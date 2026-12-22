@@ -4,7 +4,7 @@ import { claveVencimiento, type IsoDate, type Mes, type VencimientoVista } from 
 import { DIAS_DE_LA_SEMANA, etiquetaDelDia, type DiaDelCalendario, type SemanaDelCalendario } from "../../domain/calendario.js";
 import { contenidoCelda, etiquetaCelda } from "../../domain/celdaPlanilla.js";
 import { LEYENDA_CALENDARIO, tituloCalendario } from "../../domain/resumen.js";
-import { etiquetaOtroMes } from "../../domain/textos.js";
+import { etiquetaFueraDelMes } from "../../domain/textos.js";
 import { PALETA, coloresDe } from "../../theme.js";
 import { Tarjeta } from "./Tarjeta.js";
 
@@ -14,14 +14,15 @@ const TEXTO_DEL_GASTO = 18;
 
 interface ItemDelCalendarioProps {
   vista: VencimientoVista;
+  mes: Mes;
   hoy: IsoDate;
   onAbrir: (vista: VencimientoVista) => void;
 }
 
-const ItemDelCalendario = ({ vista, hoy, onAbrir }: ItemDelCalendarioProps) => {
+const ItemDelCalendario = ({ vista, mes, hoy, onAbrir }: ItemDelCalendarioProps) => {
   const contenido = contenidoCelda(vista, hoy);
   const { fondo, texto, borde, estiloBorde } = coloresDe(contenido.aspecto);
-  const otroMes = etiquetaOtroMes(vista, hoy);
+  const otroMes = etiquetaFueraDelMes(vista, mes, hoy);
   const tilde = contenido.aspecto === "pagado"
     ? <CheckRoundedIcon aria-hidden sx={{ fontSize: 18, verticalAlign: "-3px", mr: 0.25, color: PALETA.bordePagado }} />
     : null;
@@ -46,17 +47,18 @@ const ItemDelCalendario = ({ vista, hoy, onAbrir }: ItemDelCalendarioProps) => {
 
 interface DiaProps {
   dia: DiaDelCalendario;
+  mes: Mes;
   hoy: IsoDate;
   onAbrir: (vista: VencimientoVista) => void;
 }
 
-const Dia = ({ dia, hoy, onAbrir }: DiaProps) => {
+const Dia = ({ dia, mes, hoy, onAbrir }: DiaProps) => {
   if (!dia.delMes) return <Box aria-hidden />;
   const borde = dia.esHoy ? { border: "3px solid", borderColor: "primary.main" } : { border: `1px solid ${PALETA.borde}` };
   const fondo = dia.pasado ? PALETA.noSePaga : PALETA.papel;
   const colorDelNumero = dia.esHoy ? "primary.main" : "text.secondary";
   const items = dia.vencimientos.map((vista) => (
-    <ItemDelCalendario key={claveVencimiento(vista.gasto.id, vista.mes)} vista={vista} hoy={hoy} onAbrir={onAbrir} />
+    <ItemDelCalendario key={claveVencimiento(vista.gasto.id, vista.mes)} vista={vista} mes={mes} hoy={hoy} onAbrir={onAbrir} />
   ));
   return (
     <Box sx={{ minHeight: 104, p: 0.75, borderRadius: 0.75, bgcolor: fondo, ...borde }}>
@@ -87,7 +89,7 @@ export const CalendarioDelMes = ({ mes, semanas, hoy, onAbrir }: CalendarioDelMe
     <Typography key={nombre} aria-hidden sx={{ fontSize: TEXTO_CHICO, fontWeight: 700, color: "text.secondary", textAlign: "center" }}>{nombre}</Typography>
   ));
   const dias = semanas.flatMap(({ dias: delaSemana }) => delaSemana).map((dia) => (
-    <Dia key={dia.fecha} dia={dia} hoy={hoy} onAbrir={onAbrir} />
+    <Dia key={dia.fecha} dia={dia} mes={mes} hoy={hoy} onAbrir={onAbrir} />
   ));
   return (
     <Tarjeta titulo={tituloCalendario(mes)}>

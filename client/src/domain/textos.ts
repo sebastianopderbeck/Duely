@@ -35,8 +35,11 @@ export const AVISO_NO_SE_PAGA = "Este mes no se paga, así que no suma ni aparec
 export const mesLegible = (mes: Mes, hoy: IsoDate): string =>
   anioDe(mes) === anioDe(hoy) ? nombreMes(mes) : `${nombreMes(mes)} de ${anioDe(mes)}`;
 
-export const etiquetaOtroMes = ({ mes }: VencimientoVista, hoy: IsoDate): string | null =>
-  mes === mesDe(hoy) ? null : `de ${mesLegible(mes, hoy)}`;
+export const etiquetaFueraDelMes = ({ mes }: VencimientoVista, mesQueSeVe: Mes, hoy: IsoDate): string | null =>
+  mes === mesQueSeVe ? null : `de ${mesLegible(mes, hoy)}`;
+
+export const etiquetaOtroMes = (vista: VencimientoVista, hoy: IsoDate): string | null =>
+  etiquetaFueraDelMes(vista, mesDe(hoy), hoy);
 
 export const nombreConMes = (vista: VencimientoVista, hoy: IsoDate): string => {
   const etiqueta = etiquetaOtroMes(vista, hoy);
