@@ -22,7 +22,7 @@ una lista para actuar; el resumen le da primero el panorama del mes y, desde ah�
 
 - Comparar con meses anteriores o mostrar evolución: la app arranca sin historial.
 - Reparto por medio de pago o tarjeta.
-- Filtros, y cambiar de mes en el resumen.
+- Filtros.
 - Librerías de gráficos.
 
 ## Anti-metas
@@ -80,6 +80,15 @@ Además de las de la app (letra chica, acciones escondidas, nada solo al pasar e
    - Una barra por tipo con vencimientos en el mes, de mayor a menor, con monto y porcentaje del total del mes.
      Cuenta lo pagado y lo pendiente (anotado o sugerido), solo pesos. Si suma algún sugerido, el monto lleva «≈».
    - Un solo color (el principal) para todas las barras: la identidad la da el nombre escrito.
+
+### Cambiar de mes (agregado el 2026-12-22)
+
+- Abre en el mes de hoy. Debajo del saludo, «← <mes anterior>», «<Mes> <año>» y «<mes siguiente> →»; fuera del mes
+  de hoy aparece «Volver a <mes de hoy>». En pantallas angostas el mes va arriba y los dos botones abajo.
+- La tarjeta principal, el calendario y el reparto por tipo muestran el mes elegido. Para un mes que viene, los
+  vencimientos se arman hasta ese mes (`rangoDelResumen`).
+- Los tres avisos hablan de hoy, así que solo aparecen en el mes de hoy.
+- En el calendario, «de <mes>» se compara con el mes que se ve, no con el de hoy.
 
 ### Estados de la página
 

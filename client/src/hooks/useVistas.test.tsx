@@ -50,9 +50,33 @@ describe("useVistas", () => {
     const { result } = renderVistas(SIN_FILTROS);
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
-    expect(result.current.inicio.mes).toBe("2026-12");
-    expect(result.current.inicio.quedan).toEqual(result.current.loQueViene.resumen.quedan);
-    expect(result.current.inicio.sinMonto).toHaveLength(result.current.loQueViene.resumen.faltanMontos);
+    const diciembre = result.current.inicioDe("2026-12");
+    expect(diciembre.mes).toBe("2026-12");
+    expect(diciembre.quedan).toEqual(result.current.loQueViene.resumen.quedan);
+    expect(diciembre.sinMonto).toHaveLength(result.current.loQueViene.resumen.faltanMontos);
+  });
+
+  it("el resumen de un mes que viene arma sus vencimientos aunque estén lejos", async () => {
+    stubApi(new Map(rutasDeDatos({ tipos: TIPOS, medios: MEDIOS, gastos: [EDENOR, METROGAS, SEGURO], anotados: ANOTADOS })));
+    const { result } = renderVistas(SIN_FILTROS);
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    const marzo = result.current.inicioDe("2027-03");
+    expect(marzo.mes).toBe("2027-03");
+    expect(marzo.delCalendario.map(({ gasto: { nombre }, fecha }) => `${nombre} ${fecha}`)).toEqual([
+      "Metrogas 2027-03-09", "Edenor 2027-03-20", "Seguro del auto 2027-03-28",
+    ]);
+  });
+
+  it("el resumen de un mes que pasó muestra lo que se pagó", async () => {
+    stubApi(new Map(rutasDeDatos({ tipos: TIPOS, medios: MEDIOS, gastos: [EDENOR, METROGAS, SEGURO], anotados: ANOTADOS })));
+    const { result } = renderVistas(SIN_FILTROS);
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    const octubre = result.current.inicioDe("2026-10");
+    expect(octubre.pagado).toEqual({ ARS: 162000, USD: 0 });
+    expect(octubre.quedan).toEqual({ ARS: 0, USD: 0 });
+    expect(octubre.porcentajePagado).toBe(100);
   });
 
   it("arma lo que viene agrupado por urgencia y el resumen del mes", async () => {

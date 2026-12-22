@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TIPOS, TIPO_SEGUROS, TIPO_SUSCRIPCIONES, gasto, vista } from "./fixtures.test-helpers.js";
 import { resumirMes } from "./loQueViene.js";
-import { porcentajePagado, resumirInicio } from "./resumen.js";
+import { porcentajePagado, rangoDelResumen, resumirInicio } from "./resumen.js";
 import { TOTALES_EN_CERO } from "./totales.js";
 import { porFechaYNombre, type VencimientoVista } from "./vencimientos.js";
 
@@ -106,11 +106,52 @@ describe("resumirInicio", () => {
     expect(partes).toEqual([["Casa", 96200, 49, false], ["Seguros", 92000, 47, true], ["Suscripciones", 8000, 4, false]]);
   });
 
+  it("resume un mes que ya pasó", () => {
+    const noviembre = resumirInicio(VISTAS, TIPOS, HOY, "2026-11");
+    expect(noviembre.mes).toBe("2026-11");
+    expect(noviembre.quedan).toEqual({ ARS: 48300, USD: 0 });
+    expect(noviembre.totalDelMes).toEqual({ ARS: 48300, USD: 0 });
+    expect(nombres(noviembre.delCalendario)).toEqual(["Edenor"]);
+    expect(noviembre.porTipo.map(({ tipo, monto }) => [tipo.nombre, monto])).toEqual([["Casa", 48300]]);
+  });
+
+  it("en un mes que viene, el calendario toma la factura de este mes que vence ahí", () => {
+    const enero = resumirInicio(VISTAS, TIPOS, HOY, "2027-01");
+    expect(enero.quedan).toEqual({ ARS: 0, USD: 0 });
+    expect(nombres(enero.delCalendario)).toEqual(["Visa"]);
+  });
+
+  it("lo vencido y lo de esta semana siguen contando desde hoy en cualquier mes", () => {
+    const noviembre = resumirInicio(VISTAS, TIPOS, HOY, "2026-11");
+    expect(noviembre.vencidos).toEqual(resumen.vencidos);
+    expect(noviembre.estaSemana).toEqual(resumen.estaSemana);
+  });
+
   it("sin nada anotado da cero", () => {
     const vacio = resumirInicio([vista(gasto("a", "A"), "2026-12", "2026-12-10", { monto: null, estado: "faltaMonto" })], TIPOS, HOY);
     expect(vacio.totalDelMes).toEqual(TOTALES_EN_CERO);
     expect(vacio.porcentajePagado).toBe(0);
     expect(vacio.porTipo).toEqual([]);
+  });
+});
+
+describe("rangoDelResumen", () => {
+  const gastos = [gasto("a", "A", { desde: "2026-11" }), gasto("b", "B", { desde: "2026-03" })];
+
+  it("en el mes de hoy es el mismo rango que «Lo que viene»", () => {
+    expect(rangoDelResumen(gastos, HOY, "2026-12")).toEqual({ desde: "2026-03", hasta: "2026-12" });
+  });
+
+  it("en un mes que ya pasó no cambia el rango", () => {
+    expect(rangoDelResumen(gastos, HOY, "2026-05")).toEqual({ desde: "2026-03", hasta: "2026-12" });
+  });
+
+  it("en un mes que viene llega hasta ese mes", () => {
+    expect(rangoDelResumen(gastos, HOY, "2027-03")).toEqual({ desde: "2026-03", hasta: "2027-03" });
+  });
+
+  it("si el horizonte ya pasa al mes siguiente, no lo recorta", () => {
+    expect(rangoDelResumen(gastos, "2026-12-25", "2026-12")).toEqual({ desde: "2026-03", hasta: "2027-01" });
   });
 });
 

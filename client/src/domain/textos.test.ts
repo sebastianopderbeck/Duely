@@ -10,6 +10,7 @@ import {
   NADA_PENDIENTE,
   SIN_GASTOS,
   entrasteCon,
+  etiquetaFueraDelMes,
   etiquetaOtroMes,
   mensajeDespintado,
   mensajePagado,
@@ -101,6 +102,17 @@ describe("etiquetaOtroMes", () => {
   it("un mes de otro año suma el año", () => {
     expect(etiquetaOtroMes(vista(gasto("g3", "Patente"), "2027-01", "2027-01-10"), HOY)).toBe("de enero de 2027");
     expect(etiquetaOtroMes(vistaMetrogasDiciembre, "2027-01-03")).toBe("de diciembre de 2026");
+  });
+});
+
+describe("etiquetaFueraDelMes", () => {
+  it("una factura del mes que se ve no lleva etiqueta, aunque no sea el de hoy", () => {
+    expect(etiquetaFueraDelMes(vistaEdenorNoviembre, "2026-11", HOY)).toBeNull();
+  });
+
+  it("una factura de otro mes que vence en el que se ve dice de cuál es", () => {
+    expect(etiquetaFueraDelMes(vista(gasto("g4", "Luz"), "2026-11", "2026-12-02"), "2026-12", HOY)).toBe("de noviembre");
+    expect(etiquetaFueraDelMes(vista(gasto("g5", "Visa"), "2026-12", "2027-01-03"), "2027-01", HOY)).toBe("de diciembre");
   });
 });
 
