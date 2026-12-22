@@ -10,10 +10,14 @@ import {
   marcaSugeridos,
   textoAvance,
   textoDolares,
+  textoMesAnterior,
+  textoMesSiguiente,
   textoParte,
   textoPorcentaje,
   textoPorcentajeParte,
+  textoVolverAlMes,
   tituloCalendario,
+  tituloDelMes,
   tituloPlataPorTipo,
   tituloQuedan,
 } from "./resumen.js";
@@ -142,12 +146,39 @@ describe("avisosDelInicio", () => {
     expect(avisosDelInicio(resumen, HOY)[0].valor).toBe("1 gasto");
   });
 
+  it("en otro mes no avisa nada, porque los avisos hablan de hoy", () => {
+    expect(avisosDelInicio(resumirInicio(VISTAS, TIPOS, HOY, "2026-11"), HOY)).toEqual([]);
+    expect(avisosDelInicio(resumirInicio(VISTAS, TIPOS, HOY, "2027-01"), HOY)).toEqual([]);
+  });
+
   it("sin nada que avisar lo dice tranquilo", () => {
     expect(avisosDelInicio(inicio(), HOY).map(campos)).toEqual([
       ["vencido", "Ya venció", null, "No tenés nada vencido", null, "tranquilo"],
       ["estaSemana", "Esta semana vencen", null, "Esta semana no vence nada", null, "tranquilo"],
       ["faltaMonto", "Falta anotar", null, "Están todos los montos anotados", null, "tranquilo"],
     ]);
+  });
+});
+
+describe("cambiar de mes", () => {
+  it("titula el mes con su año", () => {
+    expect(tituloDelMes("2026-12")).toBe("Diciembre 2026");
+  });
+
+  it.each([
+    ["2026-12", "← Noviembre", "Enero →"],
+    ["2027-01", "← Diciembre", "Febrero →"],
+  ])("desde %s ofrece ir a %s y a %s", (mes, anterior, siguiente) => {
+    expect(textoMesAnterior(mes)).toBe(anterior);
+    expect(textoMesSiguiente(mes)).toBe(siguiente);
+  });
+
+  it("en el mes de hoy no ofrece volver", () => {
+    expect(textoVolverAlMes("2026-12", HOY)).toBeNull();
+  });
+
+  it.each(["2026-11", "2027-03"])("desde %s ofrece volver al mes de hoy", (mes) => {
+    expect(textoVolverAlMes(mes, HOY)).toBe("Volver a diciembre");
   });
 });
 

@@ -1,5 +1,5 @@
 import {
-  estaEnCero, formatMonto, formatTotales, nombreMes, nombreMesCapitalizado,
+  estaEnCero, formatMonto, formatTotales, mesDe, nombreMes, nombreMesCapitalizado, sumarMeses,
   type IsoDate, type Mes, type ParteDeTipo, type ResumenInicio, type Totales, type VencimientoVista,
 } from "@duely/shared";
 import type { Aspecto } from "./aspecto.js";
@@ -20,6 +20,15 @@ export interface Aviso {
 
 const NOMBRES_A_LA_VISTA = 3;
 const VER_CUALES = "Ver cuáles";
+
+export const tituloDelMes = (mes: Mes): string => `${nombreMesCapitalizado(mes)} ${mes.slice(0, 4)}`;
+
+export const textoMesAnterior = (mes: Mes): string => `← ${nombreMesCapitalizado(sumarMeses(mes, -1))}`;
+
+export const textoMesSiguiente = (mes: Mes): string => `${nombreMesCapitalizado(sumarMeses(mes, 1))} →`;
+
+export const textoVolverAlMes = (mes: Mes, hoy: IsoDate): string | null =>
+  mes === mesDe(hoy) ? null : `Volver a ${nombreMes(mesDe(hoy))}`;
 
 export const tituloQuedan = (mes: Mes): string => `Te queda pagar en ${nombreMes(mes)}`;
 
@@ -97,11 +106,10 @@ const avisoFaltaMonto = ({ sinMonto }: ResumenInicio, hoy: IsoDate): Aviso => {
   };
 };
 
-export const avisosDelInicio = (resumen: ResumenInicio, hoy: IsoDate): Aviso[] => [
-  avisoVencido(resumen, hoy),
-  avisoEstaSemana(resumen),
-  avisoFaltaMonto(resumen, hoy),
-];
+export const avisosDelInicio = (resumen: ResumenInicio, hoy: IsoDate): Aviso[] => {
+  if (resumen.mes !== mesDe(hoy)) return [];
+  return [avisoVencido(resumen, hoy), avisoEstaSemana(resumen), avisoFaltaMonto(resumen, hoy)];
+};
 
 export const tituloCalendario = (mes: Mes): string => `${nombreMesCapitalizado(mes)}, día por día`;
 
